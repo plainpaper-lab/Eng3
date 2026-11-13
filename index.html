@@ -3,18 +3,19 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="하루 3개">
+<meta name="apple-mobile-web-app-title" content="하루 5개">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<title>하루 3개 · 영어</title><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>하루 3개 · 영어</title>
+<title>하루 5개 · 영어</title><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>하루 5개 · 영어</title>
 <style>
 :root{
   --bg:#f7f5f1; --card:#ffffff; --ink:#1b1c1f; --dim:#6c6f77; --faint:#9b9ea6;
   --line:#e4e0d8; --accent:#8a6a2f; --accent-soft:#f0e7d4;
   --daily:#2f6d5a; --work:#3a5a8f; --word:#8a4a6a;
   --daily-bg:#e6f0ec; --work-bg:#e7edf6; --word-bg:#f5e8ef;
+  --slang:#a4501f; --slang-bg:#f8e9df;
   --ok:#2f6d5a; --shadow:0 1px 2px rgba(20,18,14,.05),0 6px 20px rgba(20,18,14,.06);
   --radius:18px;
 }
@@ -24,6 +25,7 @@
     --line:#282c34; --accent:#e8c37a; --accent-soft:#2a2418;
     --daily:#7fd6b8; --work:#93b6ef; --word:#e3a3c4;
     --daily-bg:#17241f; --work-bg:#161d29; --word-bg:#241923;
+    --slang:#f0a77a; --slang-bg:#2a1d16;
     --ok:#7fd6b8; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
   }
 }
@@ -67,6 +69,7 @@ header{padding:22px 0 10px}
 .tag.daily{color:var(--daily);background:var(--daily-bg)}
 .tag.work{color:var(--work);background:var(--work-bg)}
 .tag.word{color:var(--word);background:var(--word-bg)}
+.tag.slang{color:var(--slang);background:var(--slang-bg)}
 .en{
   font-size:21px;line-height:1.42;font-weight:600;letter-spacing:-.015em;
   font-family:-apple-system,"Georgia",serif;
@@ -302,7 +305,7 @@ nav .lb{font-size:10.5px;font-weight:600;letter-spacing:.01em}
       </div>
     </div>
     <div class="empty" style="padding:24px 10px 10px;font-size:12px">
-      하루 3개 · 1년치 <span id="totalN">0</span>개 표현<br>
+      하루 5개 · <span id="totalN">0</span>개 표현<br>
       화면 <b style="color:var(--accent)">v7 · BBC 방송 연결</b><br>
       아이폰에서는 공유 버튼 → ‘홈 화면에 추가’
     </div>
@@ -1811,6 +1814,132 @@ DECK.push(
 
 var LISTEN_SHOW = 262026989;
 var LISTEN = [{"en": "in a tizzy", "ko": "별일 아닌데 허둥지둥 흥분한 상태", "id": 1000792177117, "date": "2026-09-29", "min": 2.3}, {"en": "a hot take", "ko": "논란이 될 만한 과감한 의견", "id": 1000789738014, "date": "2026-09-15", "min": 3.4}, {"en": "try it on", "ko": "어디까지 통하나 떠보다, 속이려 들다", "id": 1000788442540, "date": "2026-09-08", "min": 3.1}, {"en": "a non-starter", "ko": "애초에 가망이 없는 일", "id": 1000787140684, "date": "2026-09-01", "min": 2.9}, {"en": "no notes", "ko": "고칠 데가 없다, 완벽하다", "id": 1000785749868, "date": "2026-08-25", "min": 2.1}, {"en": "say less", "ko": "더 말 안 해도 알겠어, 바로 할게", "id": 1000784018856, "date": "2026-08-18", "min": 2.6}, {"en": "keep yourself to yourself", "ko": "남과 어울리지 않고 조용히 지내다", "id": 1000779864626, "date": "2026-08-04", "min": 2.6}, {"en": "one size fits all", "ko": "모두에게 똑같이 적용되는 방식", "id": 1000778714807, "date": "2026-07-28", "min": 3.0}, {"en": "a side quest", "ko": "본래 할 일에서 벗어난 곁가지 일", "id": 1000777727062, "date": "2026-07-21", "min": 2.5}, {"en": "understood the assignment", "ko": "뭘 해야 하는지 정확히 알고 해냈다", "id": 1000775790639, "date": "2026-07-07", "min": 2.9}, {"en": "onto something", "ko": "뭔가 중요한 걸 찾아낸 것 같다", "id": 1000774818536, "date": "2026-06-30", "min": 2.2}, {"en": "sell yourself short", "ko": "자기 능력을 낮춰 말하다", "id": 1000773863177, "date": "2026-06-23", "min": 2.5}, {"en": "wrap it up", "ko": "마무리하다", "id": 1000772949173, "date": "2026-06-16", "min": 2.7}, {"en": "like a moth to a flame", "ko": "해로운 줄 알면서도 끌려가다", "id": 1000770752499, "date": "2026-06-02", "min": 2.7}, {"en": "in over my head", "ko": "내 능력으로 감당이 안 되는 상황에 빠진", "id": 1000768545187, "date": "2026-05-19", "min": 2.9}, {"en": "a hunch", "ko": "확실한 근거는 없지만 드는 느낌, 직감", "id": 1000767351664, "date": "2026-05-12", "min": 2.5}, {"en": "take it as a given", "ko": "당연한 것으로 여기다", "id": 1000766202825, "date": "2026-05-05", "min": 2.6}, {"en": "think on your feet", "ko": "그 자리에서 재빨리 판단하다", "id": 1000764003236, "date": "2026-04-28", "min": 2.8}, {"en": "can't see the wood for the trees", "ko": "작은 것에 매달려 큰 그림을 못 보다", "id": 1000762629395, "date": "2026-04-21", "min": 3.4}, {"en": "a bit of a stretch", "ko": "좀 무리한 얘기, 억지스러운 말", "id": 1000756967160, "date": "2026-03-24", "min": 2.1}, {"en": "kick the can down the road", "ko": "문제 해결을 뒤로 미루기만 하다", "id": 1000755562787, "date": "2026-03-16", "min": 2.4}, {"en": "cut corners", "ko": "돈이나 시간을 아끼려고 대충 하다", "id": 1000754491346, "date": "2026-03-10", "min": 3.3}, {"en": "short-change", "ko": "마땅히 줄 것보다 덜 주다", "id": 1000752871485, "date": "2026-03-03", "min": 3.5}, {"en": "go through a rough patch", "ko": "힘든 시기를 지나다", "id": 1000751174578, "date": "2026-02-24", "min": 2.9}, {"en": "learn the hard way", "ko": "호되게 겪고 나서야 배우다", "id": 1000749965343, "date": "2026-02-16", "min": 3.1}, {"en": "a big ask", "ko": "들어주기 쉽지 않은 큰 부탁", "id": 1000749072191, "date": "2026-02-10", "min": 2.9}, {"en": "a facepalm moment", "ko": "너무 민망해서 이마를 짚게 되는 순간", "id": 1000747850137, "date": "2026-02-03", "min": 3.4}, {"en": "hot on the heels", "ko": "바로 뒤이어, 바짝 뒤쫓아", "id": 1000745887259, "date": "2026-01-20", "min": 2.6}, {"en": "lock in", "ko": "딴짓 안 하고 완전히 집중하다", "id": 1000743943536, "date": "2026-01-06", "min": 2.6}, {"en": "a fresh start", "ko": "새 출발", "id": 1000743168857, "date": "2025-12-30", "min": 2.6}, {"en": "a little something", "ko": "작은 선물", "id": 1000742443762, "date": "2025-12-23", "min": 2.8}, {"en": "the moment of truth", "ko": "결과가 드러나는 결정적 순간", "id": 1000741500155, "date": "2025-12-16", "min": 2.6}, {"en": "on your toes", "ko": "긴장을 늦추지 않고 준비된 상태", "id": 1000740387594, "date": "2025-12-09", "min": 2.6}, {"en": "duck out", "ko": "슬쩍 빠져나가다", "id": 1000739271508, "date": "2025-12-02", "min": 2.5}, {"en": "off base", "ko": "완전히 잘못 짚은", "id": 1000738314914, "date": "2025-11-25", "min": 3.1}, {"en": "take someone under your wing", "ko": "누군가를 돌봐주고 이끌어 주다", "id": 1000737229059, "date": "2025-11-18", "min": 2.8}, {"en": "no two ways about it", "ko": "달리 볼 여지가 없다, 틀림없다", "id": 1000736248760, "date": "2025-11-11", "min": 2.4}, {"en": "make a pig's ear of something", "ko": "일을 엉망으로 망치다", "id": 1000733693590, "date": "2025-10-27", "min": 3.0}, {"en": "neck of the woods", "ko": "사는 동네, 그 근방", "id": 1000730599388, "date": "2025-10-07", "min": 2.2}, {"en": "teething problems", "ko": "시작 단계에서 겪는 자잘한 문제", "id": 1000729308795, "date": "2025-09-30", "min": 2.7}, {"en": "no leg to stand on", "ko": "주장을 뒷받침할 근거가 없다", "id": 1000728080662, "date": "2025-09-23", "min": 3.0}, {"en": "speak someone's language", "ko": "누군가와 말이 통하다, 취향이 맞다", "id": 1000727029833, "date": "2025-09-16", "min": 2.7}, {"en": "muddle along", "ko": "뚜렷한 계획 없이 그럭저럭 해나가다", "id": 1000724537425, "date": "2025-09-02", "min": 2.5}, {"en": "tough it out", "ko": "힘들어도 버텨내다", "id": 1000723577779, "date": "2025-08-26", "min": 2.3}, {"en": "a you problem", "ko": "내 알 바 아니고 네가 해결할 문제", "id": 1000722628958, "date": "2025-08-19", "min": 2.7}, {"en": "can't put my finger on it", "ko": "뭔지 딱 꼬집어 말할 수 없다", "id": 1000721633429, "date": "2025-08-12", "min": 3.0}, {"en": "all hands on deck", "ko": "모두가 달라붙어 도와야 하는 상황", "id": 1000720693389, "date": "2025-08-05", "min": 3.0}, {"en": "up to my eyes in", "ko": "무언가에 파묻힐 만큼 바쁜", "id": 1000718446744, "date": "2025-07-22", "min": 3.0}, {"en": "dabble in", "ko": "취미 삼아 조금 해보다", "id": 1000717312880, "date": "2025-07-15", "min": 2.6}, {"en": "rope someone in", "ko": "누군가를 설득해 끌어들이다", "id": 1000716294621, "date": "2025-07-08", "min": 3.0}, {"en": "scratch the surface", "ko": "겉만 살짝 다루다", "id": 1000715264457, "date": "2025-07-01", "min": 2.9}, {"en": "step into someone's shoes", "ko": "누군가의 자리를 이어받다", "id": 1000714342318, "date": "2025-06-24", "min": 2.1}, {"en": "around the clock", "ko": "밤낮없이, 하루 종일", "id": 1000711000353, "date": "2025-06-03", "min": 1.9}, {"en": "come full circle", "ko": "돌고 돌아 처음 자리로 돌아오다", "id": 1000709119115, "date": "2025-05-20", "min": 2.7}, {"en": "grind someone's gears", "ko": "누군가를 몹시 짜증나게 하다", "id": 1000708298557, "date": "2025-05-13", "min": 2.6}, {"en": "feel seen", "ko": "내 마음을 알아준다고 느끼다", "id": 1000706495791, "date": "2025-05-06", "min": 3.3}, {"en": "dial down", "ko": "강도를 낮추다, 줄이다", "id": 1000704438309, "date": "2025-04-22", "min": 2.6}, {"en": "the name of the game", "ko": "가장 중요한 핵심", "id": 1000703568324, "date": "2025-04-15", "min": 2.5}, {"en": "let something slide", "ko": "이번엔 그냥 넘어가 주다", "id": 1000701715312, "date": "2025-04-01", "min": 3.2}, {"en": "twist someone's arm", "ko": "누군가를 졸라서 하게 만들다", "id": 1000700770501, "date": "2025-03-25", "min": 2.6}, {"en": "have someone on", "ko": "장난으로 누군가를 속이다", "id": 1000700769833, "date": "2025-03-25", "min": 2.5}, {"en": "a can-do attitude", "ko": "뭐든 해낼 수 있다는 적극적인 태도", "id": 1000698733549, "date": "2025-03-11", "min": 2.3}, {"en": "skedaddle", "ko": "서둘러 자리를 뜨다", "id": 1000695803501, "date": "2025-02-25", "min": 2.6}, {"en": "make a rod for your own back", "ko": "스스로 나중에 고생할 일을 만들다", "id": 1000688467227, "date": "2025-02-03", "min": 2.2}, {"en": "twig", "ko": "문득 알아차리다", "id": 1000684687744, "date": "2025-01-20", "min": 3.5}, {"en": "mooch", "ko": "빈둥거리며 어슬렁대다", "id": 1000683905837, "date": "2025-01-14", "min": 2.8}, {"en": "by the book", "ko": "규정대로 정확히", "id": 1000682995354, "date": "2025-01-07", "min": 2.4}, {"en": "turn over a new leaf", "ko": "마음을 고쳐먹고 새사람이 되다", "id": 1000682225482, "date": "2024-12-31", "min": 3.6}, {"en": "you can't go wrong with", "ko": "이걸 고르면 실패할 일이 없다", "id": 1000681545537, "date": "2024-12-24", "min": 2.4}, {"en": "the flip side", "ko": "어떤 일의 반대되는 면", "id": 1000680679451, "date": "2024-12-17", "min": 3.5}, {"en": "give it some welly", "ko": "힘껏 해보다", "id": 1000679062651, "date": "2024-12-03", "min": 2.5}, {"en": "shoehorn something in", "ko": "억지로 끼워 넣다", "id": 1000678267366, "date": "2024-11-26", "min": 2.9}, {"en": "on the fly", "ko": "미리 준비하지 않고 그때그때", "id": 1000677445658, "date": "2024-11-19", "min": 2.3}, {"en": "that's on you", "ko": "그건 네 책임이야", "id": 1000676644143, "date": "2024-11-12", "min": 2.7}, {"en": "warts and all", "ko": "단점까지 있는 그대로", "id": 1000675759171, "date": "2024-11-05", "min": 3.2}, {"en": "off the scale", "ko": "잴 수 없을 만큼 엄청난", "id": 1000674844172, "date": "2024-10-29", "min": 2.6}, {"en": "throw your toys out of the pram", "ko": "뜻대로 안 된다고 어린애처럼 화내다", "id": 1000673972200, "date": "2024-10-22", "min": 3.2}, {"en": "makes my skin crawl", "ko": "소름이 돋게 하다", "id": 1000673146868, "date": "2024-10-15", "min": 2.8}, {"en": "an uphill task", "ko": "무척 힘든 일", "id": 1000672193329, "date": "2024-10-08", "min": 3.0}, {"en": "bide your time", "ko": "때가 오기를 참고 기다리다", "id": 1000671267257, "date": "2024-09-30", "min": 2.6}, {"en": "from the get-go", "ko": "맨 처음부터", "id": 1000670508676, "date": "2024-09-24", "min": 2.9}, {"en": "stomping ground", "ko": "자주 다니던 익숙한 곳", "id": 1000669802540, "date": "2024-09-17", "min": 2.8}, {"en": "tug at the heartstrings", "ko": "마음을 뭉클하게 하다", "id": 1000668995203, "date": "2024-09-10", "min": 3.2}, {"en": "clutch at straws", "ko": "가망 없는 것에라도 매달리다", "id": 1000668146420, "date": "2024-09-03", "min": 3.0}, {"en": "crank up", "ko": "세기나 소리를 확 올리다", "id": 1000666763206, "date": "2024-08-27", "min": 2.5}, {"en": "find your groove", "ko": "자기 리듬을 찾아 익숙해지다", "id": 1000665984219, "date": "2024-08-20", "min": 3.2}, {"en": "top-notch", "ko": "최고 수준의", "id": 1000665130305, "date": "2024-08-13", "min": 3.5}, {"en": "off the cuff", "ko": "준비 없이 즉석에서", "id": 1000664485471, "date": "2024-08-06", "min": 3.4}, {"en": "take the plunge", "ko": "망설이던 일을 과감히 저지르다", "id": 1000660156076, "date": "2024-06-25", "min": 3.2}, {"en": "peaks and troughs", "ko": "좋을 때와 나쁠 때의 오르내림", "id": 1000659380718, "date": "2024-06-18", "min": 3.3}, {"en": "heavy lifting", "ko": "가장 힘들고 중요한 부분의 일", "id": 1000658586876, "date": "2024-06-11", "min": 3.2}, {"en": "stir the pot", "ko": "일부러 분란을 일으키다", "id": 1000657773247, "date": "2024-06-04", "min": 2.4}, {"en": "wishy-washy", "ko": "이도 저도 아닌, 우유부단한", "id": 1000657005207, "date": "2024-05-28", "min": 2.3}, {"en": "do the trick", "ko": "필요한 효과를 내다, 해결되다", "id": 1000654027246, "date": "2024-04-30", "min": 2.2}, {"en": "lay it on thick", "ko": "칭찬이나 사정을 지나치게 부풀리다", "id": 1000652589982, "date": "2024-04-16", "min": 2.0}, {"en": "telling porkies", "ko": "거짓말하다", "id": 1000651872625, "date": "2024-04-09", "min": 2.1}, {"en": "read the room", "ko": "자리의 분위기를 살피다", "id": 1000649084883, "date": "2024-03-13", "min": 2.1}, {"en": "elbow grease", "ko": "힘들여 문지르는 수고, 노력", "id": 1000640884099, "date": "2024-01-08", "min": 2.4}, {"en": "bring something to the party", "ko": "보탬이 되는 것을 가져오다", "id": 1000640329140, "date": "2024-01-02", "min": 2.2}, {"en": "I don't buy it", "ko": "그 말 안 믿어", "id": 1000639068946, "date": "2023-12-19", "min": 2.0}];
+
+/* 원어민 슬랭 — 하루 2개씩 */
+window.SLANG = [
+{kind:"slang",en:"I'm down.",ko:"나 콜, 좋아",note:"제안에 ‘할래!’ 하고 받는 말. <b>I'm down for ~</b> 로 무엇에 찬성하는지 붙일 수 있어요.",ex:["Tacos tonight? — I'm down.","오늘 저녁 타코 어때? — 콜."]},
+{kind:"slang",en:"My bad.",ko:"내 실수, 미안",note:"<b>I'm sorry</b> 보다 훨씬 가벼운 사과. 사소한 실수에만 씁니다.",ex:["Oh, that was your seat? My bad.","아, 거기 네 자리였어? 미안."]},
+{kind:"slang",en:"No worries.",ko:"괜찮아, 신경 쓰지 마",note:"고맙다는 말에도, 미안하다는 말에도 답이 됩니다. 원어민이 하루에 열 번은 쓰는 말.",ex:["Sorry I'm late! — No worries.","늦어서 미안! — 괜찮아."]},
+{kind:"slang",en:"Hit me up.",ko:"연락해",note:"문자든 전화든 ‘나한테 연락 줘’. <b>Hit me up later</b> 처럼 씁니다.",ex:["If you're free this weekend, hit me up.","주말에 시간 되면 연락해."]},
+{kind:"slang",en:"Can I take a rain check?",ko:"다음으로 미뤄도 될까?",note:"원래 비로 경기가 취소될 때 주던 다음 경기 표. 초대를 거절하되 ‘다음엔 꼭’ 이라는 느낌.",ex:["Drinks tonight? — Can I take a rain check? I'm wiped.","오늘 한잔? — 다음에 해도 될까? 너무 피곤해."]},
+{kind:"slang",en:"Bet.",ko:"오케이, 콜",note:"젊은 층이 ‘알겠어, 그렇게 하자’ 를 한 단어로. 내기와는 상관없어요.",ex:["Meet at 7? — Bet.","7시에 만나? — 콜."]},
+{kind:"slang",en:"lowkey",ko:"은근히, 살짝",note:"대놓고 말하긴 좀 그런 속마음 앞에 붙여요. <b>I lowkey like it</b> = 은근 좋은데?",ex:["I'm lowkey nervous about the interview.","면접 은근 긴장돼."]},
+{kind:"slang",en:"highkey",ko:"대놓고, 완전",note:"<b>lowkey</b> 의 반대. 숨길 생각이 없을 만큼 진심일 때.",ex:["I highkey want that jacket.","나 저 재킷 완전 갖고 싶어."]},
+{kind:"slang",en:"No cap.",ko:"진짜로, 뻥 아니고",note:"<b>cap</b> 이 ‘뻥’. 말 끝에 붙여 ‘진심이야’ 를 강조합니다.",ex:["Best burger I've ever had, no cap.","인생 버거야, 진짜로."]},
+{kind:"slang",en:"It slaps.",ko:"끝내준다, 쩐다",note:"주로 음식이나 노래가 아주 좋을 때. <b>This song slaps</b>.",ex:["Try the kimchi fried rice. It slaps.","김치볶음밥 먹어 봐. 끝내줘."]},
+{kind:"slang",en:"Spill the tea.",ko:"썰 좀 풀어 봐",note:"<b>tea</b> 는 가십, 남 얘기. 궁금한 이야기를 털어놓으라고 조를 때.",ex:["You went on a date? Spill the tea!","데이트했다고? 썰 풀어 봐!"]},
+{kind:"slang",en:"salty",ko:"삐친, 뒤끝 있는",note:"사소한 일로 속 좁게 꽁해 있는 상태. <b>Why are you so salty?</b>",ex:["He's still salty about losing the game.","걔 아직도 게임 진 거로 삐쳐 있어."]},
+{kind:"slang",en:"ghost",ko:"잠수 타다",note:"말없이 연락을 끊는 것. <b>She ghosted me</b> = 걔가 나 잠수 탔어.",ex:["We texted for a week, then he ghosted me.","일주일 연락하더니 잠수 탔어."]},
+{kind:"slang",en:"I'm dead.",ko:"웃겨 죽겠다",note:"문자로 엄청 웃길 때. <b>I'm dying</b>, 💀 이모지도 같은 뜻이에요.",ex:["Did you see his face? I'm dead.","걔 표정 봤어? 웃겨 죽겠다."]},
+{kind:"slang",en:"sus",ko:"수상한",note:"<b>suspicious</b> 를 줄인 말. 게임에서 퍼져 일상어가 됐어요.",ex:["He said he was sick, but he posted gym pics. Sus.","아프다더니 헬스장 사진 올렸네. 수상해."]},
+{kind:"slang",en:"vibe",ko:"분위기, 느낌 / 잘 맞다",note:"명사로 ‘분위기’, 동사 <b>vibe with</b> 는 ‘~와 잘 통하다’.",ex:["This café has a great vibe.","이 카페 분위기 좋다."]},
+{kind:"slang",en:"cringe",ko:"오글거리는",note:"보는 내가 민망해지는 것. 형용사처럼 <b>That's so cringe</b> 로 써요.",ex:["Reading my old posts is so cringe.","옛날 내 게시물 보면 너무 오글거려."]},
+{kind:"slang",en:"extra",ko:"오버하는, 유난스러운",note:"필요 이상으로 과한 사람이나 행동. ‘추가’ 가 아닙니다.",ex:["A limo for a birthday dinner? That's so extra.","생일 저녁에 리무진? 완전 오버다."]},
+{kind:"slang",en:"shook",ko:"충격받은, 멘붕 온",note:"<b>shaken</b> 을 일부러 틀리게 쓴 말. 놀라서 정신이 없을 때.",ex:["The ending of that show? I'm shook.","그 드라마 결말 봤어? 멘붕이야."]},
+{kind:"slang",en:"flex",ko:"자랑하다, 과시하다",note:"근육 자랑에서 나온 말. 명사로 <b>weird flex</b> 는 ‘이상한 자랑’.",ex:["He's flexing his new watch again.","걔 또 새 시계 자랑한다."]},
+{kind:"slang",en:"FOMO",ko:"나만 놓칠까 불안한 마음",note:"<b>Fear Of Missing Out</b>. 다들 가는데 나만 빠지기 싫을 때.",ex:["I'm tired, but the FOMO is real.","피곤한데 나만 빠지긴 싫어."]},
+{kind:"slang",en:"hangry",ko:"배고파서 짜증 난",note:"<b>hungry + angry</b>. 밥 먹으면 풀리는 짜증.",ex:["Feed me before I get hangry.","배고파서 예민해지기 전에 밥 줘."]},
+{kind:"slang",en:"flake",ko:"약속을 펑크 내다",note:"<b>flake on someone</b> = 누구와의 약속을 막판에 깨다. 그런 사람은 <b>a flake</b>.",ex:["Don't flake on me this time.","이번엔 펑크 내지 마."]},
+{kind:"slang",en:"bail",ko:"빠지다, 먼저 뜨다",note:"하기로 한 걸 갑자기 그만두거나 자리를 먼저 떠날 때.",ex:["Sorry, I gotta bail early tonight.","미안, 오늘 먼저 가 봐야 해."]},
+{kind:"slang",en:"crash",ko:"(남의 집에서) 자다, 곯아떨어지다",note:"<b>crash at your place</b> = 너희 집에서 하룻밤 자다. 그냥 <b>I crashed</b> 는 뻗었다.",ex:["Can I crash at your place tonight?","오늘 너희 집에서 자도 돼?"]},
+{kind:"slang",en:"hang out",ko:"같이 놀다, 어울리다",note:"특별한 계획 없이 같이 시간 보내기. 명사 <b>hangout</b> 은 아지트.",ex:["Want to hang out this weekend?","이번 주말에 놀래?"]},
+{kind:"slang",en:"chill",ko:"느긋한 / 쉬다",note:"<b>He's chill</b> = 성격 편한 사람. <b>just chilling</b> = 그냥 쉬는 중.",ex:["What are you doing? — Just chilling at home.","뭐 해? — 그냥 집에서 쉬는 중."]},
+{kind:"slang",en:"What's up?",ko:"뭐 해? / 잘 지내?",note:"인사라서 진지하게 답할 필요 없어요. <b>Not much</b> 나 <b>Nothing much</b> 면 충분.",ex:["Hey, what's up? — Not much. You?","야, 뭐 해? — 별거 없어. 너는?"]},
+{kind:"slang",en:"Tell me about it.",ko:"내 말이",note:"말 그대로 ‘얘기해 봐’ 가 아니라 ‘누가 아니래’ 라는 맞장구.",ex:["This weather is awful. — Tell me about it.","날씨 최악이다. — 내 말이."]},
+{kind:"slang",en:"For real?",ko:"진짜?",note:"놀라거나 믿기지 않을 때. 답으로 <b>For real</b> 하면 ‘진짜야’.",ex:["They gave you a raise? For real?","월급 올려 줬다고? 진짜?"]},
+{kind:"slang",en:"That's a bummer.",ko:"아쉽다, 안됐네",note:"크게 슬프진 않은 실망에. 짧게 <b>Bummer</b> 만 해도 돼요.",ex:["The concert got canceled. — That's a bummer.","콘서트 취소됐어. — 아쉽다."]},
+{kind:"slang",en:"I feel you.",ko:"무슨 마음인지 알아",note:"상대 감정에 공감할 때. <b>I hear you</b> 와 비슷.",ex:["Mondays are rough. — I feel you.","월요일 힘들다. — 알지 알지."]},
+{kind:"slang",en:"I'll pass.",ko:"난 패스",note:"부드럽게 거절. <b>I think I'll pass</b> 하면 더 공손해요.",ex:["Want some durian? — I'll pass, thanks.","두리안 먹을래? — 난 패스할게."]},
+{kind:"slang",en:"grab a bite",ko:"간단히 뭐 좀 먹다",note:"<b>grab</b> 은 ‘가볍게 집어 오다’. <b>grab a coffee</b> 도 같은 느낌.",ex:["Let's grab a bite after work.","퇴근하고 간단히 뭐 먹자."]},
+{kind:"slang",en:"I'm stuffed.",ko:"배 터질 것 같아",note:"<b>I'm full</b> 보다 센 말. 반대로 배고플 땐 <b>I'm starving</b>.",ex:["No dessert for me, I'm stuffed.","디저트는 됐어, 배 터지겠어."]},
+{kind:"slang",en:"It's a steal.",ko:"거저나 마찬가지야",note:"가격이 말도 안 되게 쌀 때. 훔친 것처럼 싸다는 뜻.",ex:["Twenty bucks for this? It's a steal.","이게 20달러? 거저네."]},
+{kind:"slang",en:"rip-off",ko:"바가지",note:"동사 <b>rip someone off</b> = 바가지 씌우다.",ex:["Fifteen dollars for a coffee? What a rip-off.","커피 한 잔에 15달러? 완전 바가지."]},
+{kind:"slang",en:"I'm broke.",ko:"나 빈털터리야",note:"돈이 없을 때 원어민이 제일 많이 쓰는 말. <b>poor</b> 보다 일시적인 느낌.",ex:["Can't go out this week, I'm broke.","이번 주는 못 놀아, 돈 없어."]},
+{kind:"slang",en:"splurge",ko:"큰맘 먹고 돈 쓰다",note:"평소 아끼다가 한 번 크게 쓸 때. <b>splurge on</b> + 물건.",ex:["I splurged on a nice dinner for her birthday.","생일이라 큰맘 먹고 좋은 데서 저녁 샀어."]},
+{kind:"slang",en:"bucks",ko:"달러, 돈",note:"<b>five bucks</b> = 5달러. 큰돈은 <b>grand</b> (천 달러) 로 셉니다.",ex:["It's only ten bucks.","겨우 10달러야."]},
+{kind:"slang",en:"It's on the house.",ko:"서비스예요",note:"가게에서 공짜로 줄 때. house 는 가게를 뜻해요.",ex:["The dessert is on the house tonight.","오늘 디저트는 서비스예요."]},
+{kind:"slang",en:"Cheers.",ko:"(영국) 고마워 / 건배",note:"영국·호주에선 <b>thanks</b> 대신 하루 종일 씁니다. 건배할 때도 같은 말.",ex:["Here's your change. — Cheers, mate.","거스름돈이요. — 고마워요."]},
+{kind:"slang",en:"mate",ko:"(영국·호주) 친구",note:"모르는 사람에게도 친근하게 부를 때. 미국의 <b>buddy</b>, <b>man</b> 에 해당.",ex:["Alright, mate? Long time no see.","잘 지냈어, 친구? 오랜만이다."]},
+{kind:"slang",en:"gutted",ko:"(영국) 완전 실망한",note:"속이 다 빠져나간 느낌. <b>I'm gutted</b> = 진짜 속상해.",ex:["We lost in the final. I'm gutted.","결승에서 졌어. 너무 속상해."]},
+{kind:"slang",en:"knackered",ko:"(영국) 녹초가 된",note:"미국의 <b>I'm beat</b>. 영국 선원들한테 자주 들을 말이에요.",ex:["Double watch today. I'm knackered.","오늘 당직 두 번 섰어. 녹초야."]},
+{kind:"slang",en:"gobsmacked",ko:"(영국) 기가 막힌, 어안이 벙벙한",note:"<b>gob</b> 은 입. 입을 얻어맞은 듯 놀란 상태.",ex:["I was gobsmacked when I saw the bill.","청구서 보고 기가 막혔어."]},
+{kind:"slang",en:"Fancy a coffee?",ko:"(영국) 커피 한잔할래?",note:"영국에서 <b>fancy</b> 는 ‘~하고 싶다’. <b>Do you fancy ~?</b> = ~할래?",ex:["Fancy a pint after work?","퇴근하고 맥주 한잔할래?"]},
+{kind:"slang",en:"dodgy",ko:"(영국) 수상쩍은, 미덥지 않은",note:"사람, 가게, 음식, 기계 어디에나. <b>a dodgy engine</b> = 불안한 엔진.",ex:["That kebab place looks a bit dodgy.","저 케밥집 좀 미심쩍어 보여."]},
+{kind:"slang",en:"gonna / wanna / gotta",ko:"going to / want to / got to",note:"말할 때는 거의 이렇게 줄여요. 들을 때 익숙해지는 게 먼저입니다.",ex:["I gotta go, I'm gonna be late.","나 가야 돼, 늦겠어."]},
+{kind:"slang",en:"kinda / sorta",ko:"좀, 약간",note:"<b>kind of</b>, <b>sort of</b> 를 줄인 말. 말을 부드럽게 흐릴 때.",ex:["I'm kinda tired, to be honest.","솔직히 좀 피곤해."]},
+{kind:"slang",en:"dude",ko:"야, 인마 / 녀석",note:"친구를 부르거나, 놀랄 때 감탄사로도. <b>Dude!</b> 하나로 감정이 다 전달돼요.",ex:["Dude, you have to see this.","야, 이거 봐야 돼."]},
+{kind:"slang",en:"y'all",ko:"너희들, 여러분",note:"<b>you all</b>. 미국 남부에서 시작해 지금은 어디서나 들어요.",ex:["Are y'all coming tonight?","너희 오늘 밤 올 거야?"]},
+{kind:"slang",en:"What are you up to?",ko:"뭐 해? / 요즘 뭐 하고 지내?",note:"지금 하는 일 또는 요즘 근황. <b>What's up?</b> 보다 조금 더 진짜로 묻는 말.",ex:["What are you up to this weekend?","이번 주말에 뭐 해?"]},
+{kind:"slang",en:"I'm swamped.",ko:"일이 산더미야",note:"늪에 빠진 듯 일에 파묻혔다는 뜻. <b>slammed</b> 도 같은 말.",ex:["Can we talk tomorrow? I'm swamped today.","내일 얘기해도 될까? 오늘 일이 산더미야."]},
+{kind:"slang",en:"It's a no-brainer.",ko:"생각할 것도 없지",note:"고민할 필요도 없이 답이 뻔할 때.",ex:["Free upgrade? It's a no-brainer.","무료 업그레이드? 고민할 것도 없지."]},
+{kind:"slang",en:"Hang in there.",ko:"조금만 버텨",note:"힘든 사람을 응원할 때. 매달려 있으라는 그림.",ex:["Two more weeks till sign-off. Hang in there.","하선까지 2주 남았어. 조금만 버텨."]},
+{kind:"slang",en:"You got this.",ko:"넌 할 수 있어",note:"문법상 <b>You've got this</b> 지만 말할 땐 이렇게 줄여요.",ex:["Big exam tomorrow? You got this.","내일 큰 시험이야? 넌 할 수 있어."]},
+{kind:"slang",en:"Don't sweat it.",ko:"걱정 마, 별거 아냐",note:"땀 흘릴 일 아니라는 뜻. 상대가 미안해하거나 걱정할 때.",ex:["I forgot your book. — Don't sweat it.","네 책 깜빡했어. — 신경 쓰지 마."]},
+{kind:"slang",en:"Get out of here!",ko:"말도 안 돼! / 설마!",note:"정말 나가라는 게 아니라 놀람과 반가움의 감탄사. 억양이 중요해요.",ex:["I won the lottery. — Get out of here!","나 복권 됐어. — 말도 안 돼!"]},
+{kind:"slang",en:"my two cents",ko:"내 생각에는, 내 의견",note:"‘별 가치 없는 의견이지만’ 하고 겸손하게 덧붙이는 말.",ex:["Just my two cents, but I'd wait a week.","그냥 내 생각인데, 일주일 기다려 보겠어."]},
+{kind:"slang",en:"hit the sack",ko:"자러 가다",note:"<b>hit the hay</b> 도 같은 말. 옛날 짚 침대에서 왔어요.",ex:["I'm on watch at four. Gotta hit the sack.","4시 당직이야. 자러 가야 돼."]},
+{kind:"slang",en:"sleep on it",ko:"하룻밤 생각해 보다",note:"결정을 바로 내리지 않고 하루 미룰 때.",ex:["Don't decide now. Sleep on it.","지금 정하지 말고 하룻밤 생각해 봐."]},
+{kind:"slang",en:"pull an all-nighter",ko:"밤을 새우다",note:"공부나 일 때문에 꼬박 밤샐 때.",ex:["I pulled an all-nighter for the report.","보고서 때문에 밤샜어."]},
+{kind:"slang",en:"binge-watch",ko:"몰아 보다",note:"드라마를 한 번에 여러 편. <b>binge</b> 는 ‘폭식하다’.",ex:["I binge-watched the whole season last night.","어젯밤에 한 시즌 다 몰아 봤어."]},
+{kind:"slang",en:"party pooper",ko:"분위기 깨는 사람",note:"다들 노는데 혼자 일찍 가거나 초 치는 사람. 장난스럽게 씁니다.",ex:["Leaving at ten? Don't be a party pooper.","10시에 간다고? 분위기 깨지 마."]},
+{kind:"slang",en:"buzzkill",ko:"흥 깨는 것, 김새는 일",note:"좋던 기분을 꺾는 사람이나 일. <b>What a buzzkill</b>.",ex:["The rain was a total buzzkill.","비 때문에 완전 김샜어."]},
+{kind:"slang",en:"I'm not feeling it.",ko:"별로 안 끌려, 땡기지 않아",note:"이유는 딱히 없지만 마음이 안 갈 때.",ex:["Wanna go out? — Nah, I'm not feeling it tonight.","나갈래? — 아니, 오늘은 별로 안 땡겨."]},
+{kind:"slang",en:"I'm obsessed.",ko:"완전 빠졌어",note:"병적인 집착이 아니라 ‘너무 좋아서 헤어 나올 수 없다’ 는 가벼운 뜻.",ex:["Have you tried this hot sauce? I'm obsessed.","이 핫소스 먹어 봤어? 완전 빠졌어."]},
+{kind:"slang",en:"I can't even.",ko:"할 말을 잃었어",note:"너무 웃기거나 어이없어서 문장을 끝낼 수도 없다는 뜻.",ex:["He showed up in pajamas. I can't even.","걔 잠옷 입고 왔어. 할 말이 없다."]},
+{kind:"slang",en:"Same old, same old.",ko:"늘 똑같지 뭐",note:"근황을 물을 때 ‘별일 없다’ 는 답.",ex:["How's work? — Same old, same old.","일은 어때? — 늘 똑같지 뭐."]},
+{kind:"slang",en:"Story of my life.",ko:"내 인생이 늘 그렇지",note:"안 좋은 일이 또 생겼을 때 체념하는 농담.",ex:["The bus left right as I got there. Story of my life.","도착하자마자 버스 떠났어. 내 인생이 늘 이래."]},
+{kind:"slang",en:"Been there, done that.",ko:"나도 겪어 봤지",note:"이미 해 봐서 다 안다는 말. 공감할 때도, 시큰둥할 때도 써요.",ex:["First week on a new ship is chaos. — Been there, done that.","새 배 첫 주는 정신없어. — 나도 겪어 봤지."]},
+{kind:"slang",en:"Don't get me wrong.",ko:"오해하지 마",note:"비판처럼 들릴 말 앞에 깔아 두는 쿠션.",ex:["Don't get me wrong, I love my job. I'm just tired.","오해하지 마, 일은 좋아. 그냥 피곤할 뿐이야."]},
+{kind:"slang",en:"I'm just messing with you.",ko:"그냥 장난친 거야",note:"농담을 진지하게 받아들였을 때 바로잡는 말.",ex:["Relax, I'm just messing with you.","진정해, 그냥 장난이야."]},
+{kind:"slang",en:"pull someone's leg",ko:"놀리다, 뻥치다",note:"<b>Are you pulling my leg?</b> = 지금 나 놀리는 거지?",ex:["You're the captain now? You're pulling my leg.","네가 이제 선장이라고? 뻥치지 마."]},
+{kind:"slang",en:"Busted!",ko:"딱 걸렸어!",note:"몰래 뭔가 하다 들켰을 때. 경찰에 잡혔다는 말에서 왔어요.",ex:["Busted! You ate the last cookie.","딱 걸렸어! 마지막 쿠키 네가 먹었지."]},
+{kind:"slang",en:"Gotcha.",ko:"알겠어 / 잡았다",note:"<b>I got you</b> 를 줄인 말. ‘이해했어’ 로 제일 많이 씁니다.",ex:["Starboard side, not port. — Gotcha.","좌현 말고 우현이야. — 알겠어."]},
+{kind:"slang",en:"Are you up for it?",ko:"할 생각 있어?",note:"<b>be up for ~</b> = ~할 마음이 있다. 제안할 때.",ex:["We're hiking at dawn. Are you up for it?","새벽에 등산 가. 갈래?"]},
+{kind:"slang",en:"Shotgun!",ko:"조수석 찜!",note:"차 탈 때 앞자리를 먼저 외치는 사람이 차지하는 놀이 문화.",ex:["Shotgun! — Ugh, fine.","조수석 찜! — 쳇, 알았어."]},
+{kind:"slang",en:"ride or die",ko:"끝까지 함께하는 사람",note:"무슨 일이 있어도 내 편인 친구나 연인.",ex:["She's been my ride or die since high school.","걔는 고등학교 때부터 내 찐친이야."]},
+{kind:"slang",en:"squad",ko:"친구 무리, 우리 패거리",note:"자주 몰려다니는 친구들. <b>the whole squad</b> = 다 같이.",ex:["The whole squad is coming to the wedding.","우리 애들 다 결혼식 와."]},
+{kind:"slang",en:"bougie",ko:"고급스러운 척하는, 있어 보이는",note:"프랑스어 bourgeois 에서 왔어요. 비꼬기도, 자랑하기도 합니다.",ex:["Avocado toast and a latte? So bougie.","아보카도 토스트에 라떼? 있어 보이네."]},
+{kind:"slang",en:"basic",ko:"너무 뻔한, 평범한 취향",note:"유행만 따라가는 무난함을 놀릴 때.",ex:["Pumpkin spice latte again? You're so basic.","또 호박 라떼? 너무 뻔하다."]},
+{kind:"slang",en:"savage",ko:"거침없는, 독한",note:"말이나 행동이 잔인할 만큼 솔직할 때. 칭찬처럼 쓰기도 해요.",ex:["She told him his idea was boring. Savage.","걔 아이디어 지루하다고 대놓고 말했대. 독하다."]},
+{kind:"slang",en:"GOAT",ko:"역대 최고",note:"<b>Greatest Of All Time</b>. 운동선수부터 엄마 김치찌개까지.",ex:["Messi is the GOAT.","메시가 역대 최고지."]},
+{kind:"slang",en:"It hits different.",ko:"느낌이 확 달라",note:"같은 것도 상황에 따라 유난히 좋게 느껴질 때.",ex:["Ramen at sea at 3 a.m. hits different.","새벽 3시 배에서 먹는 라면은 느낌이 달라."]},
+{kind:"slang",en:"living rent-free in my head",ko:"머릿속에서 안 떠나",note:"방세도 안 내고 내 머릿속에 살고 있다는 뜻.",ex:["That awkward moment is living rent-free in my head.","그 민망한 순간이 머릿속에서 안 떠나."]},
+{kind:"slang",en:"main character energy",ko:"주인공 같은 당당함",note:"자기 인생 영화의 주인공처럼 자신 있게 사는 태도.",ex:["Walking in with sunglasses? Main character energy.","선글라스 끼고 등장? 주인공 포스다."]},
+{kind:"slang",en:"Touch grass.",ko:"밖에 나가서 현실 좀 봐",note:"인터넷만 하는 사람에게 ‘잔디 좀 만져’. 장난스러운 핀잔.",ex:["You've been online all day. Go touch grass.","하루 종일 인터넷만 하네. 밖에 좀 나가."]},
+{kind:"slang",en:"She ate.",ko:"걔가 완전 찢었다",note:"무대나 옷차림이 완벽했을 때. <b>ate and left no crumbs</b> 로 더 강조해요.",ex:["Did you see her speech? She ate.","걔 발표 봤어? 완전 찢었어."]},
+{kind:"slang",en:"It is what it is.",ko:"어쩔 수 없지 뭐",note:"바꿀 수 없는 상황을 받아들일 때 쓰는 체념의 말.",ex:["The port changed our ETA again. It is what it is.","항만에서 또 ETA 바꿨어. 어쩔 수 없지 뭐."]},
+{kind:"slang",en:"That's on me.",ko:"그건 내 책임이야",note:"잘못을 깔끔하게 인정하는 말. 앞의 <b>It's on me</b> (내가 낼게) 와 헷갈리지 마세요.",ex:["We missed the deadline. That's on me.","마감 놓쳤어. 그건 내 책임이야."]},
+{kind:"slang",en:"I'm game.",ko:"나 할래, 콜",note:"좀 도전적인 제안에 기꺼이 낄 때.",ex:["Cliff jumping? I'm game.","절벽 다이빙? 나 할래."]},
+{kind:"slang",en:"You can say that again.",ko:"그 말이 딱 맞아",note:"다시 말하라는 게 아니라 강한 동의.",ex:["That was a rough sea. — You can say that again.","파도 진짜 셌다. — 그러니까 말이야."]},
+{kind:"slang",en:"No way!",ko:"말도 안 돼! / 절대 안 돼",note:"놀랄 때도, 단호히 거절할 때도. 억양으로 구분해요.",ex:["You met him in Athens? No way!","아테네에서 걔를 만났다고? 말도 안 돼!"]},
+{kind:"slang",en:"I'm good.",ko:"(권할 때) 난 괜찮아요",note:"‘나 좋아’ 가 아니라 ‘됐어요’ 라는 정중한 거절로 정말 많이 씁니다.",ex:["More coffee? — I'm good, thanks.","커피 더 드릴까요? — 괜찮아요."]},
+{kind:"slang",en:"I'm so over it.",ko:"이제 지긋지긋해",note:"한때 신경 쓰던 일에 완전히 질렸을 때.",ex:["Paperwork again? I'm so over it.","또 서류야? 이제 지긋지긋해."]},
+{kind:"slang",en:"wasted",ko:"완전 취한",note:"<b>drunk</b> 보다 훨씬 센 말. <b>get wasted</b> = 떡이 되도록 마시다.",ex:["He got wasted at the farewell party.","걔 송별회에서 완전 취했어."]},
+{kind:"slang",en:"hungover",ko:"숙취가 있는",note:"명사는 <b>hangover</b>. ‘숙취 있어’ 는 <b>I'm hungover</b>.",ex:["Don't talk so loud, I'm hungover.","크게 말하지 마, 숙취 있어."]},
+{kind:"slang",en:"tipsy",ko:"알딸딸한",note:"기분 좋게 살짝 취한 정도.",ex:["Just one glass and I'm already tipsy.","한 잔 마셨는데 벌써 알딸딸해."]},
+{kind:"slang",en:"What's the catch?",ko:"함정이 뭐야?",note:"너무 좋은 조건이라 숨은 조건이 있을 것 같을 때.",ex:["A free cruise? What's the catch?","무료 크루즈? 함정이 뭐야?"]},
+{kind:"slang",en:"It's a long shot.",ko:"가능성은 낮아",note:"멀리서 쏘는 슛처럼 될지 안 될지 모를 때.",ex:["It's a long shot, but I'll apply anyway.","가능성은 낮지만 그래도 지원해 볼게."]},
+{kind:"slang",en:"Keep me posted.",ko:"진행 상황 알려 줘",note:"계속 소식 전해 달라는 말. 일에서도 친구 사이에서도.",ex:["Keep me posted on the berthing time.","접안 시간 나오면 알려 줘."]},
+{kind:"slang",en:"What's the deal with ~?",ko:"~는 대체 왜 그래?",note:"이해 안 되는 상황의 사정을 물을 때.",ex:["What's the deal with the delay?","지연은 대체 왜 그런 거야?"]},
+{kind:"slang",en:"Cut me some slack.",ko:"좀 봐줘",note:"밧줄을 느슨하게 풀어 달라는 그림. 너무 몰아붙이지 말라는 뜻.",ex:["It's my first week. Cut me some slack.","첫 주잖아. 좀 봐줘."]},
+{kind:"slang",en:"I'm toast.",ko:"나 이제 끝났다",note:"큰일 났을 때. 바싹 구워진 토스트처럼.",ex:["If the captain finds out, I'm toast.","선장님이 알면 나 끝장이야."]},
+{kind:"slang",en:"That's sick!",ko:"쩐다!",note:"아프다는 뜻이 아니라 ‘엄청 멋지다’. 젊은 층 감탄사.",ex:["You saw whales from the bridge? That's sick!","브리지에서 고래 봤다고? 쩐다!"]},
+{kind:"slang",en:"I'm wiped.",ko:"기진맥진이야",note:"닦아낸 듯 힘이 하나도 없을 때. <b>wiped out</b> 이라고도.",ex:["After the inspection I'm totally wiped.","점검 끝나니 완전 기진맥진이야."]},
+{kind:"slang",en:"Way to go!",ko:"잘했어!",note:"칭찬과 축하. 비꼬듯 말하면 ‘잘~한다’ 가 되니 억양 주의.",ex:["You passed? Way to go!","합격했어? 잘했다!"]},
+{kind:"slang",en:"Nailed it.",ko:"완벽하게 해냈다",note:"못을 한 번에 정확히 박은 그림. 자랑할 때도 칭찬할 때도.",ex:["How was the interview? — Nailed it.","면접 어땠어? — 완벽했어."]},
+{kind:"slang",en:"It's a wrap.",ko:"다 끝났다, 마무리",note:"영화 촬영 종료 신호에서 왔어요.",ex:["Last line done. That's a wrap!","마지막 줄 끝. 다 끝났다!"]},
+{kind:"slang",en:"Catch you later.",ko:"나중에 봐",note:"가벼운 작별 인사. 줄여서 <b>Catch ya</b>, <b>Later</b>.",ex:["I'm heading out. Catch you later.","나 간다. 나중에 봐."]},
+{kind:"slang",en:"Take it easy.",ko:"잘 가, 무리하지 마",note:"헤어질 때 인사로도, 진정하라는 말로도 씁니다.",ex:["See you next week. Take it easy.","다음 주에 봐. 잘 지내."]},
+{kind:"slang",en:"Suit yourself.",ko:"마음대로 해",note:"권했는데 안 받을 때 ‘네 맘대로 해’. 약간 서운한 느낌.",ex:["I'll stay on board. — Suit yourself.","난 배에 있을게. — 맘대로 해."]},
+{kind:"slang",en:"Whatever floats your boat.",ko:"네가 좋다면야",note:"이해는 안 가지만 취향 존중. 배 얘기라 기억하기 쉽죠.",ex:["You like pineapple on pizza? Whatever floats your boat.","피자에 파인애플? 네가 좋다면야."]},
+{kind:"slang",en:"Spot on.",ko:"딱 맞아, 정확해",note:"영국에서 특히 많이 써요. 과녁 한가운데라는 뜻.",ex:["Your estimate was spot on.","네 예상이 딱 맞았어."]},
+{kind:"slang",en:"I'm not gonna lie,",ko:"솔직히 말하면,",note:"줄여서 <b>ngl</b>. 문자에서 정말 자주 봐요.",ex:["Not gonna lie, I'm a bit jealous.","솔직히 좀 부럽다."]},
+{kind:"slang",en:"TBH",ko:"솔직히",note:"<b>To Be Honest</b>. 문자에서 문장 앞이나 끝에.",ex:["TBH I forgot about it.","솔직히 깜빡했어."]},
+{kind:"slang",en:"IDK",ko:"몰라",note:"<b>I Don't Know</b>. 비슷한 <b>IDC</b> 는 ‘상관없어’.",ex:["Where should we eat? — IDK, you pick.","어디서 먹을까? — 몰라, 네가 골라."]},
+{kind:"slang",en:"BRB",ko:"금방 올게",note:"<b>Be Right Back</b>. 채팅하다 잠깐 자리 비울 때.",ex:["BRB, someone's at the door.","잠깐만, 누가 왔어."]},
+{kind:"slang",en:"It's been a minute.",ko:"꽤 오랜만이네",note:"진짜 1분이 아니라 ‘한참 됐다’ 는 뜻.",ex:["It's been a minute since we talked!","우리 얘기한 지 한참 됐다!"]}
+];
+
 </script>
 
 <script>
@@ -1838,6 +1967,7 @@ function load(){
   if(typeof S.autoSpeak !== 'boolean') S.autoSpeak = false;
   if(typeof S.rate      !== 'number')  S.rate = 0.9;
   if(!S.lastDate) S.lastDate = '';
+  if(typeof S.slangFrom !== 'number') S.slangFrom = S.day;   // 슬랭이 붙기 시작한 날
 }
 function save(quiet){
   /* quiet = 공부한 내용이 바뀐 게 아니라 날짜만 넘어간 저장.
@@ -1889,20 +2019,36 @@ function rollover(){
 
 /* ═══════ 카드 집기 ═══════ */
 var TOTAL_DAYS = Math.ceil(DECK.length/3);
-function cardsOfDay(n){            // n일째의 3장
+function slangOfDay(n){          // n일째에 붙는 슬랭 2장
+  var SL = window.SLANG || [];
+  var k = n - (S.slangFrom || 1);
+  if(k < 0) return [];
+  return SL.slice(k*2, k*2+2).map(function(c, j){
+    c._id = 's' + (k*2 + j);
+    c._day = n;
+    return c;
+  });
+}
+function cardsOfDay(n){            // n일째의 3장 + 슬랭 2장
   var i = (n-1)*3;
   return DECK.slice(i, i+3).map(function(c, k){
     c._id = 'd' + n + '_' + k;
     c._day = n;
     return c;
-  });
+  }).concat(slangOfDay(n));
 }
 function allCards(){
-  return DECK.map(function(c, i){
+  var base = DECK.map(function(c, i){
     c._id = 'd' + (Math.floor(i/3)+1) + '_' + (i%3);
     c._day = Math.floor(i/3)+1;
     return c;
   });
+  var SL = window.SLANG || [], from = S.slangFrom || 1;
+  return base.concat(SL.map(function(c, i){
+    c._id = 's' + i;
+    c._day = from + Math.floor(i/2);
+    return c;
+  }));
 }
 function dueReviews(){
   var t = todayStr(), out = [];
@@ -1953,7 +2099,7 @@ function speak(text, btn){
 if('speechSynthesis' in window){ speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = function(){}; }
 
 /* ═══════ 카드 그리기 ═══════ */
-var KIND = { daily:'일상 회화', work:'직장·비즈니스', word:'어휘' };
+var KIND = { daily:'일상 회화', work:'직장·비즈니스', word:'어휘', slang:'원어민 슬랭' };
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(m){
   return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]; }); }
 
@@ -2034,7 +2180,7 @@ function renderToday(){
         (S.streak > 1 ? '<br>' + S.streak + '일 연속으로 하고 있어요.' : '') +
       '</div>' +
       '<div class="row" style="justify-content:center;margin-top:20px">' +
-        '<button class="mini" id="moreBtn">그래도 3개 더 볼래요</button>' +
+        '<button class="mini" id="moreBtn">그래도 한 묶음 더 볼래요</button>' +
       '</div></div>';
     bindIn(rb);
     var mb = document.getElementById('moreBtn');
@@ -2046,7 +2192,7 @@ function renderToday(){
   }
 
   if(left.length){
-    tb.innerHTML = '<div class="sec-t">오늘의 3개 <span>· ' + left.length + '장 남음</span></div>' +
+    tb.innerHTML = '<div class="sec-t">오늘의 ' + today.length + '개 <span>· ' + left.length + '장 남음</span></div>' +
       left.map(function(c){ return cardHTML(c, false); }).join('');
   } else {
     var msg = S.day > TOTAL_DAYS
@@ -2082,7 +2228,7 @@ function finishCard(el, known){
       S.setsToday++;
       if(S.day < TOTAL_DAYS) S.day++;
       save();
-      setTimeout(function(){ toast('오늘 3개 끝 · 🔥 ' + S.streak + '일 연속'); }, 260);
+      setTimeout(function(){ toast('오늘 몫 끝 · 🔥 ' + S.streak + '일 연속'); }, 260);
     }
   }
   save();
@@ -2142,7 +2288,7 @@ function renderMe(){
   document.getElementById('s1').textContent = days;
   document.getElementById('s2').textContent = learned;
   document.getElementById('s3').textContent = S.bestStreak;
-  document.getElementById('totalN').textContent = DECK.length;
+  document.getElementById('totalN').textContent = DECK.length + (window.SLANG || []).length;
 
   var cal = '', t = todayStr();
   for(var i = 97; i >= 0; i--){
