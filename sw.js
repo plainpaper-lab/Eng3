@@ -1,5 +1,5 @@
 /* 하루 3개 · 영어 — 오프라인 캐시. 앱을 고치면 VERSION을 올린다. */
-var VERSION = 'eng3-v2';
+var VERSION = 'eng3-v3';
 var FILES = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', function(e){

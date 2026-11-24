@@ -3,12 +3,12 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="하루 5개">
+<meta name="apple-mobile-web-app-title" content="하루 6개">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<title>하루 5개 · 영어</title><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>하루 5개 · 영어</title>
+<title>하루 6개 · 영어</title><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>하루 6개 · 영어</title>
 <style>
 :root{
   --bg:#f7f5f1; --card:#ffffff; --ink:#1b1c1f; --dim:#6c6f77; --faint:#9b9ea6;
@@ -16,6 +16,7 @@
   --daily:#2f6d5a; --work:#3a5a8f; --word:#8a4a6a;
   --daily-bg:#e6f0ec; --work-bg:#e7edf6; --word-bg:#f5e8ef;
   --slang:#a4501f; --slang-bg:#f8e9df;
+  --friends:#6a4fa3; --friends-bg:#ece7f6;
   --ok:#2f6d5a; --shadow:0 1px 2px rgba(20,18,14,.05),0 6px 20px rgba(20,18,14,.06);
   --radius:18px;
 }
@@ -26,6 +27,7 @@
     --daily:#7fd6b8; --work:#93b6ef; --word:#e3a3c4;
     --daily-bg:#17241f; --work-bg:#161d29; --word-bg:#241923;
     --slang:#f0a77a; --slang-bg:#2a1d16;
+    --friends:#b9a3ec; --friends-bg:#1f1a2b;
     --ok:#7fd6b8; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
   }
 }
@@ -70,6 +72,7 @@ header{padding:22px 0 10px}
 .tag.work{color:var(--work);background:var(--work-bg)}
 .tag.word{color:var(--word);background:var(--word-bg)}
 .tag.slang{color:var(--slang);background:var(--slang-bg)}
+.tag.friends{color:var(--friends);background:var(--friends-bg)}
 .en{
   font-size:21px;line-height:1.42;font-weight:600;letter-spacing:-.015em;
   font-family:-apple-system,"Georgia",serif;
@@ -305,7 +308,7 @@ nav .lb{font-size:10.5px;font-weight:600;letter-spacing:.01em}
       </div>
     </div>
     <div class="empty" style="padding:24px 10px 10px;font-size:12px">
-      하루 5개 · <span id="totalN">0</span>개 표현<br>
+      하루 6개 · <span id="totalN">0</span>개 표현<br>
       화면 <b style="color:var(--accent)">v7 · BBC 방송 연결</b><br>
       아이폰에서는 공유 버튼 → ‘홈 화면에 추가’
     </div>
@@ -1940,6 +1943,304 @@ window.SLANG = [
 {kind:"slang",en:"It's been a minute.",ko:"꽤 오랜만이네",note:"진짜 1분이 아니라 ‘한참 됐다’ 는 뜻.",ex:["It's been a minute since we talked!","우리 얘기한 지 한참 됐다!"]}
 ];
 
+
+/* 프렌즈 시즌1 3~7화 표현 */
+window.FRIENDS = [{"kind": "friends", "en": "We should do this again.", "ko": "(데이트 끝에) 또 보자 — 실은 완곡한 거절", "note": "말은 ‘또 만나자’ 지만 연애에서는 다시 안 만나겠다는 신호로 자주 쓰여요.", "ex": ["She smiled and said, \"We should do this again,\" and never called.", "그녀는 웃으면서 \"또 보자\"더니 연락이 없었다."]},
+{"kind": "friends", "en": "Ouch.", "ko": "아이고, 아프겠다", "note": "몸이 아플 때뿐 아니라 안 좋은 소식에 공감하는 감탄사로도 씁니다.", "ex": ["They canceled your leave? Ouch.", "휴가가 취소됐다고? 아이고."]},
+{"kind": "friends", "en": "loosely translated", "ko": "대충 풀어 말하면", "note": "말 속에 숨은 진짜 뜻을 짚어 줄 때 앞에 붙여요.", "ex": ["\"I'll think about it\" — loosely translated, that's a no.", "\"생각해 볼게\" — 대충 풀면 거절이야."]},
+{"kind": "friends", "en": "You're such a nice guy.", "ko": "넌 정말 좋은 사람이야 — 실은 거절", "note": "칭찬 같지만 연애에서는 ‘친구로만 지내자’ 의 돌려 말하기인 경우가 많아요.", "ex": ["Every time she says I'm such a nice guy, I know it's over.", "걔가 나한테 좋은 사람이라고 할 때마다 끝난 걸 알아."]},
+{"kind": "friends", "en": "I think we should see other people.", "ko": "우리 다른 사람도 만나 보자 (이별 통보)", "note": "헤어지자는 말을 부드럽게 돌린 표현.", "ex": ["After two months, he said he thought we should see other people.", "두 달 만에 그는 다른 사람도 만나 보자고 했다."]},
+{"kind": "friends", "en": "cushion the blow", "ko": "충격을 줄이다", "note": "나쁜 소식을 전하기 전에 좋은 말로 완충할 때. cushion 은 쿠션처럼 받쳐 주다.", "ex": ["I bought her coffee to cushion the blow before I told her.", "말하기 전에 충격 좀 줄이려고 커피를 사 줬어."]},
+{"kind": "friends", "en": "not so much", "ko": "그렇게까진 아니야", "note": "질문에 ‘별로’ 라고 가볍게 부정할 때.", "ex": ["Do you like night watches? — Not so much.", "야간 당직 좋아해? — 별로."]},
+{"kind": "friends", "en": "Don't think of it as X, think of it as Y.", "ko": "X라고 생각하지 말고 Y라고 생각해", "note": "관점을 바꿔 위로하거나 설득하는 틀.", "ex": ["Don't think of it as overtime, think of it as extra pay.", "야근이라고 생각하지 말고 수당이라고 생각해."]},
+{"kind": "friends", "en": "That's ridiculous.", "ko": "말도 안 돼, 어이없어", "note": "황당하거나 터무니없을 때 제일 흔한 반응.", "ex": ["Ten dollars for a soda? That's ridiculous.", "탄산음료 하나에 10달러? 말도 안 돼."]},
+{"kind": "friends", "en": "I'm getting pretty good at this.", "ko": "나 이거 점점 잘하네", "note": "실력이 느는 게 느껴질 때 스스로 뿌듯해하는 말.", "ex": ["Third time parking here. I'm getting pretty good at this.", "여기 주차 세 번째야. 나 점점 잘하는데."]},
+{"kind": "friends", "en": "not even worth it", "ko": "그럴 가치도 없어", "note": "신경 쓰거나 애쓸 만한 일이 아닐 때.", "ex": ["Don't argue with him. It's not even worth it.", "걔랑 싸우지 마. 그럴 가치도 없어."]},
+{"kind": "friends", "en": "Easy.", "ko": "진정해, 워워", "note": "흥분한 사람을 가라앉힐 때. <b>Easy, easy</b> 처럼 반복하기도.", "ex": ["Easy, easy. Nobody's blaming you.", "워워, 아무도 너 탓 안 해."]},
+{"kind": "friends", "en": "We're with you.", "ko": "우리도 같은 생각이야, 네 편이야", "note": "동의와 응원을 함께 담은 말.", "ex": ["If you want to quit, we're with you.", "그만두고 싶으면 우린 네 편이야."]},
+{"kind": "friends", "en": "Oh, gross.", "ko": "으, 역겨워", "note": "더럽거나 징그러운 걸 봤을 때.", "ex": ["There's hair in my soup. Oh, gross.", "수프에 머리카락 있어. 으, 더러워."]},
+{"kind": "friends", "en": "I can't believe you.", "ko": "너 진짜 어이없다", "note": "상대 행동에 실망하거나 놀랐을 때. 좋은 의미의 감탄으로도 써요.", "ex": ["You ate my lunch? I can't believe you.", "내 점심 먹었어? 너 진짜 어이없다."]},
+{"kind": "friends", "en": "Hold on a second.", "ko": "잠깐만", "note": "상대를 멈추거나 시간을 벌 때. <b>Hold on</b> 만 해도 돼요.", "ex": ["Hold on a second, let me find my pen.", "잠깐만, 펜 좀 찾고."]},
+{"kind": "friends", "en": "put out a cigarette", "ko": "담배를 끄다", "note": "put out 은 불을 끄다. 화재는 <b>put out a fire</b>.", "ex": ["Please put out your cigarette on deck.", "갑판에서는 담배 꺼 주세요."]},
+{"kind": "friends", "en": "not after what happened with ___", "ko": "~ 일이 있고 나서는 안 돼", "note": "과거 일을 이유로 거절할 때.", "ex": ["Lend him money? Not after what happened last time.", "걔한테 돈을? 지난번 일 있고 나서는 안 돼."]},
+{"kind": "friends", "en": "give me a chance to figure it out", "ko": "알아낼 시간 좀 줘", "note": "바로 답을 못 할 때 시간을 달라는 말.", "ex": ["I just got the new system. Give me a chance to figure it out.", "새 시스템 방금 받았어. 파악할 시간 좀 줘."]},
+{"kind": "friends", "en": "be all over someone", "ko": "~에게 딱 붙어 있다, 들이대다", "note": "관심을 노골적으로 보이며 붙어 다닐 때.", "ex": ["He was all over her at the party.", "걔 파티에서 그녀한테 엄청 들이대더라."]},
+{"kind": "friends", "en": "the odds are slim", "ko": "가능성이 희박하다", "note": "odds 는 확률. slim 은 가느다란.", "ex": ["The odds are slim, but it's worth a try.", "가능성은 희박하지만 해 볼 만해."]},
+{"kind": "friends", "en": "Let it go.", "ko": "그냥 넘어가, 잊어버려", "note": "지난 일에 매달리지 말라는 말.", "ex": ["He apologized. Let it go.", "걔 사과했잖아. 그냥 넘어가."]},
+{"kind": "friends", "en": "I've heard so much about you.", "ko": "말씀 많이 들었어요", "note": "처음 만난 사람에게 하는 반가운 인사.", "ex": ["Nice to finally meet you. I've heard so much about you.", "드디어 뵙네요. 말씀 많이 들었어요."]},
+{"kind": "friends", "en": "let the ___-bashing begin", "ko": "자, ~ 욕하기 시작해 보자", "note": "bash 는 마구 깎아내리다. 헤어진 친구를 위로하며 농담처럼.", "ex": ["He's gone? Okay, let the ex-bashing begin.", "갔어? 좋아, 전 남친 욕 시작하자."]},
+{"kind": "friends", "en": "take the first shot", "ko": "먼저 시작하다, 선공하다", "note": "누가 먼저 할지 머뭇거릴 때.", "ex": ["Nobody wants to speak? I'll take the first shot.", "아무도 말 안 해? 내가 먼저 할게."]},
+{"kind": "friends", "en": "You know what was great?", "ko": "뭐가 좋았는지 알아?", "note": "좋았던 기억을 꺼내는 대화 시작.", "ex": ["You know what was great? The sunset off Santorini.", "뭐가 좋았는지 알아? 산토리니 앞바다 노을."]},
+{"kind": "friends", "en": "this could be it", "ko": "이게 바로 그거일 수도 있어", "note": "운명의 상대나 결정적 기회를 앞두고.", "ex": ["She's perfect. This could be it.", "그녀 완벽해. 이번이 진짜일지도."]},
+{"kind": "friends", "en": "show someone a thing or two", "ko": "~에게 본때를 보여 주다", "note": "실력으로 콧대를 꺾어 줄 때.", "ex": ["Let's play. I'll show you a thing or two.", "한판 하자. 본때를 보여 줄게."]},
+{"kind": "friends", "en": "Can I ask you guys a question?", "ko": "너희한테 하나 물어봐도 돼?", "note": "여럿에게 질문을 꺼낼 때. guys 는 남녀 섞여도 써요.", "ex": ["Can I ask you guys a question? Be honest.", "너희한테 하나 물어봐도 돼? 솔직하게."]},
+{"kind": "friends", "en": "a little too ___", "ko": "좀 너무 ~한", "note": "정도가 과하다고 부드럽게 말할 때.", "ex": ["The music is a little too loud.", "음악이 좀 너무 크다."]},
+{"kind": "friends", "en": "you can never be too ___", "ko": "아무리 ~해도 지나치지 않아", "note": "조심, 준비 같은 말과 잘 어울려요.", "ex": ["Check the lashing again. You can never be too careful.", "고박 다시 확인해. 조심해서 나쁠 거 없어."]},
+{"kind": "friends", "en": "I'll tell you what.", "ko": "이렇게 하자", "note": "제안을 꺼내기 전 신호.", "ex": ["I'll tell you what — you cook, I'll wash up.", "이렇게 하자. 네가 요리하면 내가 설거지할게."]},
+{"kind": "friends", "en": "We're even.", "ko": "이제 비긴 거야, 퉁친 거야", "note": "신세나 빚을 서로 갚았을 때.", "ex": ["You paid for lunch, I paid for coffee. We're even.", "네가 점심 샀고 내가 커피 샀으니 퉁이야."]},
+{"kind": "friends", "en": "Keep the change.", "ko": "잔돈은 가지세요", "note": "택시나 식당에서 팁 대신.", "ex": ["Here's twenty. Keep the change.", "20달러요. 잔돈은 됐어요."]},
+{"kind": "friends", "en": "Cut that out.", "ko": "그만해", "note": "거슬리는 행동을 멈추라고 할 때.", "ex": ["Stop tapping the table. Cut that out.", "탁자 그만 두드려. 그만해."]},
+{"kind": "friends", "en": "Big deal!", "ko": "그게 뭐 대수라고!", "note": "상대가 호들갑 떨 때 별거 아니라고 받아칠 때.", "ex": ["So I was five minutes late. Big deal!", "5분 늦었다고. 그게 뭐 대수야!"]},
+{"kind": "friends", "en": "What the hell is that?", "ko": "대체 그게 뭐야?", "note": "놀람이나 짜증을 강하게. 거친 말이니 친한 사이에서만.", "ex": ["What the hell is that smell?", "대체 이 냄새 뭐야?"]},
+{"kind": "friends", "en": "I could live without it.", "ko": "없어도 그만이야", "note": "싫다는 걸 돌려 말하는 표현.", "ex": ["The karaoke after dinner? I could live without it.", "저녁 먹고 노래방? 없어도 그만이야."]},
+{"kind": "friends", "en": "Don't listen to him.", "ko": "걔 말 듣지 마", "note": "옆에서 엉뚱한 말 하는 사람을 막을 때.", "ex": ["Don't listen to him. He's just jealous.", "걔 말 듣지 마. 그냥 질투하는 거야."]},
+{"kind": "friends", "en": "endearing", "ko": "정감 가는, 사랑스러운", "note": "단점마저 귀엽게 느껴질 때.", "ex": ["His bad jokes are kind of endearing.", "걔 썰렁한 농담이 은근 정감 가."]},
+{"kind": "friends", "en": "Oh, you do, do you?", "ko": "오, 그래? 그렇단 말이지?", "note": "상대 말을 장난스럽게 되받을 때.", "ex": ["I think I can beat you. — Oh, you do, do you?", "내가 이길 것 같은데. — 오, 그래?"]},
+{"kind": "friends", "en": "There's nothing wrong with ___.", "ko": "~하는 게 잘못된 건 아니야", "note": "상대를 안심시키거나 변호할 때.", "ex": ["There's nothing wrong with asking for help.", "도움 청하는 게 잘못은 아니야."]},
+{"kind": "friends", "en": "I should really get back to work.", "ko": "진짜 다시 일하러 가야 해", "note": "대화를 정중하게 끝낼 때.", "ex": ["Great chat, but I should really get back to work.", "즐거웠는데 진짜 일하러 가 봐야 해."]},
+{"kind": "friends", "en": "the gloves come off", "ko": "본격적으로 싸우기 시작하다", "note": "권투 장갑을 벗고 맨주먹으로. 봐주기 끝.", "ex": ["If he lies again, the gloves come off.", "또 거짓말하면 그때부턴 안 봐줘."]},
+{"kind": "friends", "en": "Can you believe it?", "ko": "믿어져?", "note": "놀라운 소식을 나눌 때.", "ex": ["We're getting a new captain. Can you believe it?", "선장 바뀐대. 믿어져?"]},
+{"kind": "friends", "en": "feel the thing", "ko": "(사랑의) 그 느낌이 오다", "note": "설렘이나 끌림이 생기는지 말할 때.", "ex": ["We had fun, but I just didn't feel the thing.", "재밌긴 했는데 그 느낌이 안 왔어."]},
+{"kind": "friends", "en": "dump someone", "ko": "(연인을) 차다", "note": "명사로 <b>get dumped</b> = 차이다.", "ex": ["She dumped him by text.", "걔가 문자로 그를 찼대."]},
+{"kind": "friends", "en": "get over it", "ko": "극복하다, 잊고 넘어가다", "note": "이별이나 실패에서 벗어날 때. 명령으로 쓰면 꽤 차가워요.", "ex": ["It took me a year to get over it.", "그거 극복하는 데 1년 걸렸어."]},
+{"kind": "friends", "en": "I've had it with ___.", "ko": "~에 질렸어, 더는 못 참아", "note": "인내심이 바닥났을 때.", "ex": ["I've had it with this printer.", "이 프린터 진짜 질렸어."]},
+{"kind": "friends", "en": "The bottom line is...", "ko": "결론은...", "note": "핵심만 말할 때. 장부의 마지막 줄에서 온 말.", "ex": ["The bottom line is, we need more crew.", "결론은 선원이 더 필요하다는 거야."]},
+{"kind": "friends", "en": "now and then", "ko": "가끔, 이따금", "note": "<b>every now and then</b> 으로도 많이 써요.", "ex": ["I still call my old captain now and then.", "아직도 가끔 예전 선장님께 전화드려."]},
+{"kind": "friends", "en": "No one's ever put it like that before.", "ko": "그렇게 말해 준 사람은 처음이야", "note": "상대 표현이 신선하거나 감동일 때.", "ex": ["\"Brave\"? No one's ever put it like that before.", "\"용감하다\"고? 그렇게 말해 준 사람은 처음이야."]},
+{"kind": "friends", "en": "There you go.", "ko": "그렇지, 바로 그거야", "note": "잘했다고 맞장구치거나 물건을 건넬 때.", "ex": ["Pull, pull... there you go!", "당겨, 당겨... 그렇지!"]},
+{"kind": "friends", "en": "What is up with ___?", "ko": "~는 대체 왜 저래?", "note": "이상한 행동이나 상황에 대해.", "ex": ["What is up with the Wi-Fi today?", "오늘 와이파이 왜 이래?"]},
+{"kind": "friends", "en": "We have to talk.", "ko": "우리 얘기 좀 해", "note": "심각한 대화를 예고하는 말. 듣는 사람은 긴장하죠.", "ex": ["We have to talk about the schedule.", "일정 얘기 좀 하자."]},
+{"kind": "friends", "en": "get a déjà vu", "ko": "데자뷔를 느끼다", "note": "이미 겪은 것 같은 느낌.", "ex": ["I'm getting a déjà vu. Haven't we done this before?", "데자뷔 같아. 우리 이거 전에 하지 않았어?"]},
+{"kind": "friends", "en": "There it is.", "ko": "그럴 줄 알았어, 나왔다", "note": "예상한 일이 딱 벌어졌을 때.", "ex": ["And there it is — he's late again.", "그럴 줄 알았어. 또 늦네."]},
+{"kind": "friends", "en": "There's something you should know.", "ko": "네가 알아야 할 게 있어", "note": "중요한 사실을 털어놓기 전에.", "ex": ["Before you sign, there's something you should know.", "서명하기 전에 알아야 할 게 있어."]},
+{"kind": "friends", "en": "There's really no easy way to say this.", "ko": "이걸 쉽게 말할 방법이 없네", "note": "나쁜 소식 앞에 까는 말.", "ex": ["There's really no easy way to say this — we lost the contract.", "쉽게 말할 방법이 없는데, 계약 놓쳤어."]},
+{"kind": "friends", "en": "break up with someone", "ko": "~와 헤어지다", "note": "연인 관계를 끝낼 때. <b>We broke up</b>.", "ex": ["I broke up with her last month.", "지난달에 그녀랑 헤어졌어."]},
+{"kind": "friends", "en": "Is there somebody else?", "ko": "다른 사람 생겼어?", "note": "이별 통보를 받고 묻는 말.", "ex": ["Just tell me. Is there somebody else?", "그냥 말해. 다른 사람 생겼어?"]},
+{"kind": "friends", "en": "Things change. People change.", "ko": "상황도 사람도 변해", "note": "관계가 끝났음을 담담히 말할 때.", "ex": ["We were close once, but things change. People change.", "한땐 친했는데, 다 변하더라."]},
+{"kind": "friends", "en": "So that's it? It's over?", "ko": "그게 다야? 끝난 거야?", "note": "갑작스러운 끝을 믿기 힘들 때.", "ex": ["Three years, and that's it? It's over?", "3년인데 그게 다야? 끝이야?"]},
+{"kind": "friends", "en": "just like that", "ko": "그렇게 순식간에, 그냥 그렇게", "note": "너무 쉽게 혹은 갑자기 일어났을 때.", "ex": ["He quit, just like that.", "걔 그렇게 그냥 그만뒀어."]},
+{"kind": "friends", "en": "let your guard down", "ko": "경계를 풀다", "note": "마음을 열거나 방심할 때.", "ex": ["Don't let your guard down in this port.", "이 항구에선 방심하지 마."]},
+{"kind": "friends", "en": "that wouldn't be fair to ___", "ko": "~에게 공평하지 않을 거야", "note": "다른 사람을 배려해 거절할 때.", "ex": ["I can't take two days off. That wouldn't be fair to the others.", "이틀 쉴 순 없어. 다른 사람들한테 공평하지 않잖아."]},
+{"kind": "friends", "en": "Who wants fair, anyway?", "ko": "공평이 다 뭐야", "note": "감정적으로 반박하며 농담처럼.", "ex": ["It's not fair? Who wants fair, anyway?", "공평하지 않다고? 공평이 다 뭐야."]},
+{"kind": "friends", "en": "the way things were", "ko": "예전 그대로", "note": "과거 상태로 돌아가고 싶을 때.", "ex": ["I just want things back the way they were.", "그냥 예전처럼 돌아갔으면 좋겠어."]},
+{"kind": "friends", "en": "with ___ coming up", "ko": "~가 다가오는데", "note": "다가올 일정을 이유로 들 때.", "ex": ["With the audit coming up, nobody's taking leave.", "감사가 다가오는데 아무도 휴가 못 가."]},
+{"kind": "friends", "en": "There'll be other ___s.", "ko": "다른 ~도 또 있을 거야", "note": "기회를 놓친 사람을 위로할 때.", "ex": ["You missed this job? There'll be other jobs.", "이번 자리 놓쳤어? 다른 자리 또 있어."]},
+{"kind": "friends", "en": "Yeah, right.", "ko": "퍽이나, 됐거든", "note": "글자는 ‘맞아’ 인데 억양에 따라 ‘못 믿겠다’ 는 비꼼이 돼요.", "ex": ["He'll pay you back tomorrow? Yeah, right.", "내일 갚는다고? 퍽이나."]},
+{"kind": "friends", "en": "We'll be fine.", "ko": "우린 괜찮을 거야", "note": "불안한 상대를 안심시킬 때.", "ex": ["Don't worry about the weather. We'll be fine.", "날씨 걱정 마. 우린 괜찮을 거야."]},
+{"kind": "friends", "en": "need a little time", "ko": "시간이 좀 필요하다", "note": "감정을 정리하거나 결정을 미룰 때.", "ex": ["I'm not angry. I just need a little time.", "화난 거 아니야. 시간이 좀 필요할 뿐이야."]},
+{"kind": "friends", "en": "I'm a little relieved.", "ko": "좀 마음이 놓여", "note": "걱정하던 일이 풀렸을 때.", "ex": ["Honestly, I'm a little relieved it got canceled.", "솔직히 취소돼서 좀 마음 놓여."]},
+{"kind": "friends", "en": "I can't stand ___.", "ko": "~를 못 견디겠어", "note": "정말 싫은 것을 말할 때.", "ex": ["I can't stand the smell of diesel.", "디젤 냄새는 못 참겠어."]},
+{"kind": "friends", "en": "have a rough day", "ko": "힘든 하루를 보내다", "note": "<b>Rough day?</b> 만으로도 위로의 질문이 돼요.", "ex": ["You look tired. Rough day?", "피곤해 보인다. 힘든 하루였어?"]},
+{"kind": "friends", "en": "You have no idea.", "ko": "넌 상상도 못 할 거야", "note": "상대가 짐작하는 것보다 훨씬 심할 때.", "ex": ["Busy week? — You have no idea.", "바쁜 한 주였어? — 말도 마."]},
+{"kind": "friends", "en": "Game's over.", "ko": "이제 끝났어", "note": "비밀이 들통났거나 더는 버틸 수 없을 때.", "ex": ["They found the receipts. Game's over.", "영수증 찾았대. 이제 끝이야."]},
+{"kind": "friends", "en": "God, ___!", "ko": "아, 진짜 ~!", "note": "감정을 강조하는 감탄.", "ex": ["God, I'm so tired!", "아, 진짜 피곤해!"]},
+{"kind": "friends", "en": "Sure you don't want ___?", "ko": "진짜 ~ 안 할 거야?", "note": "한 번 더 권할 때.", "ex": ["Sure you don't want some cake?", "진짜 케이크 안 먹을 거야?"]},
+{"kind": "friends", "en": "nod off", "ko": "깜빡 졸다", "note": "앉아서 고개가 끄덕끄덕하며 잠드는 모습.", "ex": ["I nodded off during the safety video.", "안전 교육 영상 보다가 깜빡 졸았어."]},
+{"kind": "friends", "en": "What's going on with you?", "ko": "너 무슨 일 있어?", "note": "요즘 근황이나 이상한 기색을 물을 때.", "ex": ["You've been quiet all week. What's going on with you?", "일주일 내내 조용하네. 무슨 일 있어?"]},
+{"kind": "friends", "en": "Would you look at her?", "ko": "쟤 좀 봐", "note": "감탄하거나 어이없을 때 주의를 끄는 말.", "ex": ["Would you look at him? He's dancing on the table.", "쟤 좀 봐. 탁자 위에서 춤춰."]},
+{"kind": "friends", "en": "You have no idea how ___.", "ko": "내가 얼마나 ~한지 넌 모를 거야", "note": "감정의 크기를 강조하는 틀.", "ex": ["You have no idea how good it feels to be home.", "집에 오니 얼마나 좋은지 넌 모를 거야."]},
+{"kind": "friends", "en": "way too much free time", "ko": "시간이 남아돈다", "note": "way 는 강조. 쓸데없는 일에 공들인 사람을 놀릴 때.", "ex": ["You counted the rivets? You have way too much free time.", "리벳을 셌다고? 시간 진짜 남아도는구나."]},
+{"kind": "friends", "en": "birthday boy", "ko": "생일 주인공", "note": "나이와 상관없이 생일 맞은 남자. 여자는 <b>birthday girl</b>.", "ex": ["Make way for the birthday boy!", "생일 주인공 지나가신다!"]},
+{"kind": "friends", "en": "Check it out.", "ko": "이것 좀 봐", "note": "보여 주고 싶은 게 있을 때.", "ex": ["Check it out — I got the new phone.", "이거 봐, 새 폰 샀어."]},
+{"kind": "friends", "en": "the glass is half empty", "ko": "비관적으로 보다", "note": "컵에 물이 반 ‘밖에’ 없다고 보는 사람. 낙관은 half full.", "ex": ["You always see the glass half empty.", "넌 항상 비관적으로 보더라."]},
+{"kind": "friends", "en": "I was hoping you wouldn't ___.", "ko": "네가 ~ 안 하길 바랐는데", "note": "피하고 싶던 일을 상대가 꺼냈을 때.", "ex": ["I was hoping you wouldn't ask that.", "그거 안 물어보길 바랐는데."]},
+{"kind": "friends", "en": "pass on something", "ko": "~를 사양하다", "note": "권유를 부드럽게 거절할 때.", "ex": ["I'll pass on dessert, thanks.", "디저트는 사양할게요."]},
+{"kind": "friends", "en": "What do you say?", "ko": "어때, 할래?", "note": "제안 뒤에 상대 동의를 구하는 말.", "ex": ["Pizza and a movie. What do you say?", "피자랑 영화. 어때?"]},
+{"kind": "friends", "en": "take one's mind off it", "ko": "그 생각을 잊게 하다", "note": "걱정에서 잠시 벗어나게 할 때.", "ex": ["Let's go for a walk. It'll take your mind off it.", "산책하자. 잠깐이라도 잊게 될 거야."]},
+{"kind": "friends", "en": "You got it.", "ko": "알겠어, 그렇게 할게", "note": "부탁을 흔쾌히 받아들일 때.", "ex": ["Two coffees, please. — You got it.", "커피 두 잔이요. — 네, 알겠습니다."]},
+{"kind": "friends", "en": "I earned this.", "ko": "이건 내가 받을 자격 있어", "note": "고생 끝에 보상을 누릴 때.", "ex": ["Second slice of cake? I earned this.", "케이크 두 조각째? 이 정도는 자격 있지."]},
+{"kind": "friends", "en": "totally not worth it", "ko": "전혀 그럴 가치 없어", "note": "해 보니 손해였을 때.", "ex": ["I waited two hours for that ride. Totally not worth it.", "그거 타려고 두 시간 기다렸는데 전혀 가치 없었어."]},
+{"kind": "friends", "en": "This is not that bad.", "ko": "생각보다 나쁘지 않네", "note": "기대 이하일 줄 알았는데 괜찮을 때.", "ex": ["Ship food? This is not that bad.", "배 밥? 생각보다 괜찮네."]},
+{"kind": "friends", "en": "live on ___", "ko": "~로 먹고살다", "note": "적은 돈이나 한 가지 음식으로 버틸 때.", "ex": ["I lived on instant noodles in college.", "대학 땐 라면으로 버텼어."]},
+{"kind": "friends", "en": "guess who ___", "ko": "누가 ~했게?", "note": "소식을 전할 때 호기심을 끄는 말.", "ex": ["Guess who got promoted?", "누가 진급했게?"]},
+{"kind": "friends", "en": "while we're on the subject of ___", "ko": "~ 얘기가 나온 김에", "note": "화제를 자연스럽게 이어 갈 때.", "ex": ["While we're on the subject of money, you owe me ten bucks.", "돈 얘기 나온 김에, 너 나한테 10달러 줘야 해."]},
+{"kind": "friends", "en": "give me the dirt", "ko": "뒷얘기 좀 해 줘", "note": "dirt 는 가십, 남의 흠.", "ex": ["You worked with him? Give me the dirt.", "걔랑 일해 봤어? 뒷얘기 좀 해 봐."]},
+{"kind": "friends", "en": "leave someone at the altar", "ko": "결혼식장에서 버리다", "note": "결혼식 당일 신랑이나 신부가 도망갈 때.", "ex": ["She left him at the altar.", "그녀는 결혼식장에서 그를 두고 떠났다."]},
+{"kind": "friends", "en": "let's talk reality", "ko": "현실적으로 얘기해 보자", "note": "꿈 같은 얘기를 멈추고 현실로 돌아올 때.", "ex": ["Let's talk reality. Can we afford it?", "현실적으로 얘기하자. 우리 그거 감당돼?"]},
+{"kind": "friends", "en": "make partner", "ko": "(회사에서) 파트너가 되다", "note": "로펌·회계법인 등에서 지분을 가진 임원급이 되는 것.", "ex": ["She made partner at thirty-five.", "그녀는 서른다섯에 파트너가 됐다."]},
+{"kind": "friends", "en": "What is this in reference to?", "ko": "무슨 건으로 연락하셨나요?", "note": "전화나 접수에서 용건을 묻는 공손한 말.", "ex": ["May I ask what this is in reference to?", "무슨 건이신지 여쭤봐도 될까요?"]},
+{"kind": "friends", "en": "unusual activity on your account", "ko": "계정에 이상 거래가 감지되다", "note": "은행·카드사 연락에서 자주 듣는 말.", "ex": ["The bank called about unusual activity on my account.", "은행에서 내 계좌 이상 거래 때문에 전화 왔어."]},
+{"kind": "friends", "en": "Everyone's ___, and I'm just ___.", "ko": "다들 ~하는데 난 그냥 ~하네", "note": "뒤처진 느낌을 털어놓는 틀.", "ex": ["Everyone's getting married, and I'm just here.", "다들 결혼하는데 난 그냥 이러고 있네."]},
+{"kind": "friends", "en": "___ has left the building.", "ko": "~는 이미 떠났어", "note": "엘비스 공연 안내 멘트에서 온 농담.", "ex": ["Sorry, the boss has left the building.", "미안, 사장님 이미 퇴근하셨어."]},
+{"kind": "friends", "en": "wait your turn", "ko": "네 차례를 기다려", "note": "끼어드는 사람에게.", "ex": ["There's a line. Wait your turn.", "줄 있잖아요. 차례 기다리세요."]},
+{"kind": "friends", "en": "Any minute now.", "ko": "이제 곧, 금방", "note": "곧 일어날 일을 기다릴 때.", "ex": ["The pilot should be here any minute now.", "도선사 이제 곧 올 거야."]},
+{"kind": "friends", "en": "bring someone down", "ko": "~를 우울하게 하다", "note": "기분을 끌어내리는 사람이나 일.", "ex": ["Don't let one bad review bring you down.", "안 좋은 후기 하나 때문에 기죽지 마."]},
+{"kind": "friends", "en": "Oh, thank God.", "ko": "아, 다행이다", "note": "안도의 한숨.", "ex": ["The test was negative? Oh, thank God.", "음성이래? 아, 다행이다."]},
+{"kind": "friends", "en": "My dad's gonna kill me!", "ko": "우리 아빠한테 죽었다!", "note": "크게 혼날 일을 저질렀을 때의 과장.", "ex": ["I scratched the car. My dad's gonna kill me!", "차 긁었어. 아빠한테 죽었다!"]},
+{"kind": "friends", "en": "That sounds about right.", "ko": "대충 맞는 것 같아", "note": "숫자나 추정이 그럴듯할 때.", "ex": ["About forty hours to Piraeus? That sounds about right.", "피레우스까지 40시간 정도? 대충 맞아."]},
+{"kind": "friends", "en": "Are you nuts?", "ko": "너 제정신이야?", "note": "황당한 제안에. nuts 는 미친.", "ex": ["Swim in this cold? Are you nuts?", "이 추위에 수영? 제정신이야?"]},
+{"kind": "friends", "en": "spy on someone", "ko": "~를 몰래 엿보다", "note": "감시하거나 훔쳐볼 때.", "ex": ["Are you spying on me?", "너 나 몰래 지켜보는 거야?"]},
+{"kind": "friends", "en": "Don't be mad.", "ko": "화내지 마", "note": "나쁜 소식 전하기 전에 미리 하는 말.", "ex": ["Don't be mad, but I lost your charger.", "화내지 마, 근데 네 충전기 잃어버렸어."]},
+{"kind": "friends", "en": "say things we didn't mean", "ko": "진심 아닌 말을 하다", "note": "다툰 뒤 화해할 때.", "ex": ["We were both angry and said things we didn't mean.", "둘 다 화나서 진심 아닌 말을 했어."]},
+{"kind": "friends", "en": "Oh, please.", "ko": "에이, 됐거든", "note": "못 믿겠다거나 말도 안 된다는 반응.", "ex": ["You, scared of spiders? Oh, please.", "네가 거미 무섭다고? 에이, 됐거든."]},
+{"kind": "friends", "en": "Shut up!", "ko": "말도 안 돼! / 조용히 해", "note": "친구 사이에선 ‘진짜?!’ 라는 놀람으로 많이 써요.", "ex": ["You got the job? Shut up!", "합격했어? 말도 안 돼!"]},
+{"kind": "friends", "en": "draw someone out", "ko": "~가 말문을 열게 하다", "note": "조용한 사람이 마음을 털어놓게 끌어낼 때.", "ex": ["She's shy, but he knows how to draw her out.", "그녀는 수줍은데 그는 말문 여는 법을 알아."]},
+{"kind": "friends", "en": "Could I get ___, please?", "ko": "~ 좀 주시겠어요?", "note": "카페나 식당에서 주문할 때 가장 자연스러운 말.", "ex": ["Could I get a refill, please?", "리필 좀 해 주시겠어요?"]},
+{"kind": "friends", "en": "Enough already!", "ko": "이제 그만 좀 해!", "note": "같은 말이 반복돼 짜증 날 때.", "ex": ["Enough already! I said I'm sorry.", "그만 좀 해! 미안하다고 했잖아."]},
+{"kind": "friends", "en": "What's the big deal?", "ko": "그게 뭐가 대수야?", "note": "왜 그렇게 호들갑인지 물을 때.", "ex": ["It's just a haircut. What's the big deal?", "그냥 머리 자른 거야. 뭐가 대수야?"]},
+{"kind": "friends", "en": "It's complicated.", "ko": "복잡해, 말하자면 길어", "note": "관계나 사정을 설명하기 곤란할 때.", "ex": ["Are you two dating? — It's complicated.", "너희 사귀어? — 좀 복잡해."]},
+{"kind": "friends", "en": "So what?", "ko": "그래서 뭐?", "note": "그게 뭐 어떠냐고 받아칠 때.", "ex": ["So I'm late. So what?", "늦었어. 그래서 뭐?"]},
+{"kind": "friends", "en": "Now I don't feel so bad about ___.", "ko": "이제 ~가 덜 찔리네", "note": "상대도 잘못했다는 걸 알고 마음이 가벼워질 때.", "ex": ["You forgot too? Now I don't feel so bad about missing it.", "너도 잊었어? 이제 나도 덜 찔리네."]},
+{"kind": "friends", "en": "Oh, that's nice.", "ko": "아, 좋네", "note": "진심으로도, 비꼬는 말로도. 억양이 결정해요.", "ex": ["He's going to Hawaii without us. — Oh, that's nice.", "걔 우리 빼고 하와이 간대. — 아, 좋겠네."]},
+{"kind": "friends", "en": "Like he was really going to ___.", "ko": "걔가 진짜 ~할 리가", "note": "그럴 리 없다고 비꼴 때.", "ex": ["Like he was really going to clean up.", "걔가 진짜 치울 리가 있겠어."]},
+{"kind": "friends", "en": "There he is!", "ko": "왔구나! 저기 있네!", "note": "기다리던 사람이 나타났을 때.", "ex": ["There he is! We thought you got lost.", "왔구나! 길 잃은 줄 알았어."]},
+{"kind": "friends", "en": "You kidding?", "ko": "농담하지? / 당연하지", "note": "놀람에도, ‘물어볼 필요도 없다’ 는 긍정에도.", "ex": ["Want to come? — You kidding? Of course!", "올래? — 말이라고 해? 당연하지!"]},
+{"kind": "friends", "en": "all things considered", "ko": "이것저것 다 따져 보면", "note": "여러 사정을 감안한 결론.", "ex": ["All things considered, it was a good voyage.", "이것저것 따져 보면 괜찮은 항차였어."]},
+{"kind": "friends", "en": "Admit it.", "ko": "인정해", "note": "상대가 사실을 받아들이길 재촉할 때.", "ex": ["Admit it. You love this song.", "인정해. 너 이 노래 좋아하잖아."]},
+{"kind": "friends", "en": "Finders keepers, losers weepers.", "ko": "줍는 사람이 임자", "note": "아이들 말장난에서 온 표현.", "ex": ["I found it, so it's mine. Finders keepers!", "내가 찾았으니 내 거야. 줍는 사람이 임자!"]},
+{"kind": "friends", "en": "I'm rubber, you're glue.", "ko": "반사!", "note": "욕을 그대로 되돌려 준다는 아이들 말장난.", "ex": ["You're an idiot. — I'm rubber, you're glue.", "너 바보야. — 반사!"]},
+{"kind": "friends", "en": "come together", "ko": "잘 맞아떨어지다", "note": "준비하던 일이 완성돼 갈 때.", "ex": ["The plan is finally coming together.", "계획이 드디어 맞춰지고 있어."]},
+{"kind": "friends", "en": "half the time", "ko": "절반은, 툭하면", "note": "꽤 자주 그렇다는 과장.", "ex": ["Half the time I don't know what he's talking about.", "걔 말은 반은 무슨 소린지 모르겠어."]},
+{"kind": "friends", "en": "take my place", "ko": "내 자리를 대신하다", "note": "대신 해 달라고 할 때.", "ex": ["Can you take my place at the meeting?", "회의 나 대신 가 줄 수 있어?"]},
+{"kind": "friends", "en": "Come on, this is us.", "ko": "에이, 우리 사이에", "note": "친한 사이니 솔직하자고 할 때.", "ex": ["Come on, this is us. You can tell me.", "에이, 우리 사이잖아. 말해도 돼."]},
+{"kind": "friends", "en": "We could've ___, but no.", "ko": "~할 수도 있었는데, 근데 아니지", "note": "아쉬움과 투덜거림.", "ex": ["We could've taken a taxi, but no, you wanted to walk.", "택시 탈 수도 있었는데, 넌 걷자고 했지."]},
+{"kind": "friends", "en": "not that big a deal", "ko": "그렇게 큰일 아니야", "note": "상대가 걱정할 때 별일 아니라고 안심시키는 말.", "ex": ["Relax, it's not that big a deal.", "진정해, 그렇게 큰일 아니야."]},
+{"kind": "friends", "en": "as far as I'm concerned", "ko": "내 입장에선, 나로서는", "note": "개인 의견임을 분명히 할 때.", "ex": ["As far as I'm concerned, the matter is closed.", "내 입장에선 이 문제는 끝났어."]},
+{"kind": "friends", "en": "nothing comes close to ___", "ko": "~에 견줄 만한 게 없다", "note": "최고라고 강조할 때.", "ex": ["Nothing comes close to my mom's cooking.", "엄마 밥에 견줄 건 없어."]},
+{"kind": "friends", "en": "blow my mind", "ko": "완전 놀랍다", "note": "머리가 터질 만큼 충격적이거나 감탄스러울 때.", "ex": ["The view from the top blew my mind.", "꼭대기 경치에 완전 넋이 나갔어."]},
+{"kind": "friends", "en": "___ is beyond me", "ko": "~는 도무지 이해가 안 돼", "note": "내 이해 범위를 넘어섰다는 뜻.", "ex": ["Why he quit is beyond me.", "걔가 왜 그만뒀는지 도무지 모르겠어."]},
+{"kind": "friends", "en": "You know what I don't get?", "ko": "내가 이해 안 되는 게 뭔지 알아?", "note": "의문을 꺼내는 대화 시작.", "ex": ["You know what I don't get? Why the port closes at noon.", "이해 안 되는 게 뭔지 알아? 왜 항구가 정오에 닫는지."]},
+{"kind": "friends", "en": "get up the courage to ___", "ko": "~할 용기를 내다", "note": "망설이던 일에 마음먹을 때.", "ex": ["I finally got up the courage to ask her out.", "드디어 용기 내서 그녀한테 데이트 신청했어."]},
+{"kind": "friends", "en": "gang up on someone", "ko": "떼로 ~를 몰아붙이다", "note": "여럿이 한 사람을 공격할 때.", "ex": ["Stop ganging up on me!", "다 같이 나한테 몰아붙이지 마!"]},
+{"kind": "friends", "en": "It's just not ___ anymore.", "ko": "이제 더는 ~하지 않아", "note": "예전 같지 않다는 아쉬움.", "ex": ["This place is just not fun anymore.", "여기 이제 더는 재미없어."]},
+{"kind": "friends", "en": "burn someone up", "ko": "~를 열받게 하다", "note": "속이 부글부글 끓게 만들 때.", "ex": ["It really burns me up when people cut in line.", "새치기하면 진짜 열받아."]},
+{"kind": "friends", "en": "not up to ___", "ko": "~ 수준이 안 되다", "note": "기준에 못 미칠 때. <b>not up to standard</b>.", "ex": ["The repair work is not up to standard.", "수리 작업이 기준에 못 미쳐."]},
+{"kind": "friends", "en": "make it on your own", "ko": "혼자 힘으로 해내다", "note": "누구 도움 없이 성공할 때.", "ex": ["She left home at eighteen and made it on her own.", "그녀는 열여덟에 집을 나와 혼자 힘으로 해냈다."]},
+{"kind": "friends", "en": "agree with someone", "ko": "~와 같은 생각이다 / (음식이) 몸에 맞다", "note": "<b>Spicy food doesn't agree with me</b> = 매운 거 안 맞아.", "ex": ["I agree with you on that.", "그건 나도 같은 생각이야."]},
+{"kind": "friends", "en": "don't want to seem too eager", "ko": "너무 안달 난 것처럼 보이기 싫다", "note": "연락이나 답을 일부러 늦출 때.", "ex": ["I'll text her tomorrow. Don't want to seem too eager.", "내일 문자할래. 너무 안달 나 보이기 싫어."]},
+{"kind": "friends", "en": "You don't say.", "ko": "설마, 그래?", "note": "놀란 척 비꼬는 말. 뻔한 얘기를 들었을 때.", "ex": ["The coffee here is expensive. — You don't say.", "여기 커피 비싸네. — 설마, 그래?"]},
+{"kind": "friends", "en": "Forget it.", "ko": "됐어, 신경 쓰지 마", "note": "말을 거두거나 감사에 답할 때.", "ex": ["Thanks for the help. — Forget it.", "도와줘서 고마워. — 됐어."]},
+{"kind": "friends", "en": "Who the hell is ___?", "ko": "도대체 ~가 누구야?", "note": "짜증이나 놀람을 섞어 물을 때. 거친 말.", "ex": ["Who the hell is calling at 3 a.m.?", "새벽 3시에 대체 누가 전화야?"]},
+{"kind": "friends", "en": "have a real job", "ko": "제대로 된 직업을 갖다", "note": "남들이 인정하는 안정적인 일.", "ex": ["When are you going to get a real job?", "넌 언제 제대로 된 일 할래?"]},
+{"kind": "friends", "en": "You call yourself a ___?", "ko": "그러고도 네가 ~야?", "note": "기대에 못 미친 사람을 놀릴 때.", "ex": ["You can't tie a bowline? You call yourself a sailor?", "보라인 매듭도 못 묶어? 그러고도 선원이야?"]},
+{"kind": "friends", "en": "Let's just be friends.", "ko": "우리 그냥 친구로 지내자", "note": "연애 감정을 정중히 거절하는 말.", "ex": ["She said, \"Let's just be friends.\"", "그녀가 \"그냥 친구로 지내자\"고 했어."]},
+{"kind": "friends", "en": "I'm asking a favor here.", "ko": "지금 부탁하는 거잖아", "note": "상대가 쉽게 거절할 때 진지함을 강조.", "ex": ["Come on, I'm asking a favor here.", "에이, 지금 부탁하는 거잖아."]},
+{"kind": "friends", "en": "tons of ___", "ko": "엄청 많은 ~", "note": "a lot of 의 구어 표현.", "ex": ["I have tons of paperwork tonight.", "오늘 밤 서류가 산더미야."]},
+{"kind": "friends", "en": "I made a huge mistake.", "ko": "나 엄청 큰 실수 했어", "note": "후회를 털어놓을 때.", "ex": ["I made a huge mistake. I sent the email to the wrong person.", "큰 실수 했어. 메일을 엉뚱한 사람한테 보냈어."]},
+{"kind": "friends", "en": "I never should have ___.", "ko": "~하지 말았어야 했는데", "note": "후회의 대표 틀.", "ex": ["I never should have eaten that last slice.", "마지막 조각 먹지 말았어야 했어."]},
+{"kind": "friends", "en": "think something through", "ko": "충분히 생각해 보다", "note": "결정 전에 끝까지 따져 볼 때.", "ex": ["Did you think this through?", "이거 충분히 생각해 본 거야?"]},
+{"kind": "friends", "en": "pick up something", "ko": "(오가는 길에) ~을 사 오다", "note": "장보기나 물건 찾아올 때.", "ex": ["Can you pick up some milk on your way home?", "집에 오는 길에 우유 좀 사 올래?"]},
+{"kind": "friends", "en": "You may want to rethink ___.", "ko": "~ 다시 생각해 보는 게 좋겠어", "note": "돌려서 반대할 때.", "ex": ["You may want to rethink that tie.", "그 넥타이는 다시 생각해 보는 게 좋겠다."]},
+{"kind": "friends", "en": "suck", "ko": "별로다, 구리다", "note": "구어로 아주 흔하지만 점잖은 자리에선 피하세요.", "ex": ["The Wi-Fi on this ship sucks.", "이 배 와이파이 진짜 구려."]},
+{"kind": "friends", "en": "blow off something", "ko": "~를 땡땡이치다, 무시하다", "note": "약속이나 할 일을 그냥 안 할 때.", "ex": ["He blew off the meeting to go fishing.", "걔 낚시 가려고 회의 땡땡이쳤어."]},
+{"kind": "friends", "en": "mix and match", "ko": "이것저것 섞어 맞추다", "note": "옷이나 메뉴를 자유롭게 조합할 때.", "ex": ["You can mix and match the toppings.", "토핑은 마음대로 섞어 고를 수 있어요."]},
+{"kind": "friends", "en": "brutal", "ko": "지독한, 혹독한", "note": "날씨, 일정, 비판이 가혹할 때.", "ex": ["The heat in the engine room was brutal.", "기관실 더위가 지독했어."]},
+{"kind": "friends", "en": "Show's over.", "ko": "구경 끝났어요", "note": "소동이 끝나고 구경꾼을 흩을 때.", "ex": ["Okay, everyone, show's over.", "자, 여러분, 구경 끝났어요."]},
+{"kind": "friends", "en": "Nothing to see here.", "ko": "여기 볼 거 없어요", "note": "민망한 상황을 덮으려 할 때 농담처럼.", "ex": ["Nothing to see here, folks. Keep walking.", "볼 거 없어요. 가던 길 가세요."]},
+{"kind": "friends", "en": "You caught me.", "ko": "들켰네", "note": "몰래 하던 걸 들켰을 때 순순히 인정.", "ex": ["Eating chocolate at midnight? — You caught me.", "한밤중에 초콜릿? — 들켰네."]},
+{"kind": "friends", "en": "a ___ virgin", "ko": "~ 처음 해 보는 사람", "note": "<b>a sushi virgin</b> 처럼 경험 없음을 농담으로.", "ex": ["I'm a karaoke virgin, go easy on me.", "나 노래방 처음이야, 봐줘."]},
+{"kind": "friends", "en": "a judgment call", "ko": "판단에 맡길 일", "note": "정해진 규칙 없이 그때 판단해야 하는 결정.", "ex": ["Whether to anchor or drift is a judgment call.", "투묘할지 표류할지는 판단의 문제야."]},
+{"kind": "friends", "en": "What I miss most about ___ is...", "ko": "~에서 제일 그리운 건...", "note": "그리움을 말하는 틀.", "ex": ["What I miss most about home is my mom's soup.", "집에서 제일 그리운 건 엄마 국이야."]},
+{"kind": "friends", "en": "It's not going to last.", "ko": "오래 못 갈 거야", "note": "관계나 유행이 금방 끝날 거라는 예상.", "ex": ["They've been dating a week. It's not going to last.", "사귄 지 일주일이래. 오래 못 가."]},
+{"kind": "friends", "en": "Here's the thing...", "ko": "근데 문제는 말이야...", "note": "핵심이나 반전을 꺼낼 때.", "ex": ["I'd love to come. Here's the thing — I'm on duty.", "가고 싶은데 문제는 내가 당직이야."]},
+{"kind": "friends", "en": "This is going to sound stupid, but...", "ko": "바보같이 들리겠지만...", "note": "엉뚱한 말 앞에 미리 까는 쿠션.", "ex": ["This is going to sound stupid, but I'm scared of birds.", "바보같이 들리겠지만 나 새가 무서워."]},
+{"kind": "friends", "en": "That's all the time we have.", "ko": "오늘은 여기까지입니다", "note": "방송, 상담, 수업을 마칠 때.", "ex": ["That's all the time we have for today.", "오늘은 여기까지입니다."]},
+{"kind": "friends", "en": "Uh-oh.", "ko": "어머, 큰일이다", "note": "뭔가 잘못됐다는 걸 알아챘을 때.", "ex": ["Uh-oh. I think I left the keys inside.", "어머, 열쇠 안에 두고 온 것 같아."]},
+{"kind": "friends", "en": "It could happen to anyone.", "ko": "누구나 그럴 수 있어", "note": "실수한 사람을 위로할 때.", "ex": ["Don't feel bad. It could happen to anyone.", "속상해하지 마. 누구나 그럴 수 있어."]},
+{"kind": "friends", "en": "live on your own", "ko": "혼자 살다, 독립하다", "note": "가족과 떨어져 살 때.", "ex": ["Is this your first time living on your own?", "혼자 사는 거 처음이야?"]},
+{"kind": "friends", "en": "I've got something in my eye.", "ko": "눈에 뭐가 들어갔어", "note": "우는 걸 숨기려는 단골 핑계.", "ex": ["I'm not crying. I've got something in my eye.", "우는 거 아니야. 눈에 뭐 들어갔어."]},
+{"kind": "friends", "en": "rambunctious", "ko": "시끌벅적하고 제멋대로인", "note": "아이나 강아지가 통제 안 될 만큼 활발할 때.", "ex": ["The kids are a bit rambunctious today.", "애들이 오늘 좀 정신없어."]},
+{"kind": "friends", "en": "What were you thinking?", "ko": "무슨 생각이었어?", "note": "어처구니없는 행동을 나무랄 때.", "ex": ["You lent him your car? What were you thinking?", "걔한테 차를 빌려줬어? 무슨 생각이었어?"]},
+{"kind": "friends", "en": "I'm out of here.", "ko": "나 간다", "note": "자리를 떠날 때, 퇴근할 때.", "ex": ["Shift's over. I'm out of here.", "근무 끝. 나 간다."]},
+{"kind": "friends", "en": "put our heads together", "ko": "머리를 맞대다", "note": "함께 해결책을 찾을 때.", "ex": ["Let's put our heads together and fix this.", "머리 맞대고 이거 해결해 보자."]},
+{"kind": "friends", "en": "I couldn't stop laughing at ___.", "ko": "~ 때문에 웃음이 안 멈췄어", "note": "정말 웃겼던 걸 전할 때.", "ex": ["I couldn't stop laughing at his impression of the captain.", "걔 선장님 성대모사에 웃음이 안 멈췄어."]},
+{"kind": "friends", "en": "the worst ___ in the history of the world", "ko": "역사상 최악의 ~", "note": "과장된 농담.", "ex": ["That was the worst movie in the history of the world.", "역사상 최악의 영화였어."]},
+{"kind": "friends", "en": "Go to your happy place.", "ko": "행복한 곳을 떠올려", "note": "스트레스 받을 때 마음속 편한 장소를 상상하라는 말.", "ex": ["The meeting's almost over. Go to your happy place.", "회의 거의 끝났어. 행복한 데 떠올려."]},
+{"kind": "friends", "en": "It's like a gift.", "ko": "타고난 재능이야", "note": "자기 재주를 농담처럼 자랑할 때.", "ex": ["I can sleep anywhere. It's like a gift.", "난 어디서든 잘 자. 타고난 거야."]},
+{"kind": "friends", "en": "Maybe I wasn't being clear.", "ko": "내가 확실히 말을 안 했나 보네", "note": "상대가 못 알아들을 때 단호하게 다시 말하기 전.", "ex": ["Maybe I wasn't being clear. No smoking on deck.", "내가 확실히 말 안 했나 보네. 갑판 금연이야."]},
+{"kind": "friends", "en": "a brand-new me", "ko": "완전히 새로운 나", "note": "변화를 다짐할 때.", "ex": ["New year, brand-new me.", "새해, 완전히 새로운 나."]},
+{"kind": "friends", "en": "I couldn't have done this without you.", "ko": "네 덕분에 해낸 거야", "note": "진심 어린 감사.", "ex": ["Thanks for everything. I couldn't have done this without you.", "다 고마워. 너 없었으면 못 했어."]},
+{"kind": "friends", "en": "I'm free!", "ko": "자유다!", "note": "일이나 의무에서 풀려났을 때.", "ex": ["Last exam done. I'm free!", "마지막 시험 끝. 자유다!"]},
+{"kind": "friends", "en": "That ought to do it.", "ko": "이 정도면 될 거야", "note": "작업을 마무리하며.", "ex": ["One more turn of the bolt... that ought to do it.", "볼트 한 바퀴 더... 이 정도면 됐다."]},
+{"kind": "friends", "en": "I feel violated.", "ko": "(과장) 완전 배신당한 기분이야", "note": "크게 기대했다가 실망했을 때 장난스럽게 과장하는 말.", "ex": ["That was the worst pizza ever. I feel violated.", "최악의 피자였어. 배신당한 기분이야."]},
+{"kind": "friends", "en": "Was I the only one who wanted to ___?", "ko": "나만 ~하고 싶었던 거야?", "note": "다들 반응이 없을 때.", "ex": ["Was I the only one who wanted to stay longer?", "나만 더 있고 싶었던 거야?"]},
+{"kind": "friends", "en": "at ___ o'clock", "ko": "~시 방향에", "note": "손가락질 없이 위치를 슬쩍 알려 줄 때. 선박 견시 보고와 같은 방식.", "ex": ["Don't turn around — cute guy at three o'clock.", "돌아보지 마, 3시 방향에 잘생긴 남자."]},
+{"kind": "friends", "en": "opening line", "ko": "첫마디, 작업 멘트", "note": "대화를 시작하는 첫 문장.", "ex": ["I need a better opening line than \"Nice weather.\"", "\"날씨 좋네요\"보다 나은 첫마디가 필요해."]},
+{"kind": "friends", "en": "out of my league", "ko": "나한텐 과분한 상대", "note": "수준이 높아 넘볼 수 없을 때.", "ex": ["She's way out of my league.", "그녀는 나한테 너무 과분해."]},
+{"kind": "friends", "en": "back me up", "ko": "내 편 좀 들어 줘", "note": "내 말이 맞다고 거들어 달라고 할 때.", "ex": ["I told him it was your idea. Back me up here.", "네 아이디어라고 했어. 편 좀 들어 줘."]},
+{"kind": "friends", "en": "You think?", "ko": "그런 것 같아? / 이제 알았어?", "note": "진짜 묻는 말도, 뻔한 걸 비꼬는 말도.", "ex": ["It's cold out here. — You think?", "밖에 춥다. — 이제 알았어?"]},
+{"kind": "friends", "en": "I can't believe I'm even considering this.", "ko": "이걸 고민하고 있는 나 자신이 어이없다", "note": "평소라면 안 할 일에 마음이 흔들릴 때.", "ex": ["Skydiving? I can't believe I'm even considering this.", "스카이다이빙? 이걸 고민하는 나도 참."]},
+{"kind": "friends", "en": "Come on, ___!", "ko": "자, 힘내! / 어서!", "note": "응원하거나 재촉할 때.", "ex": ["Come on, you can do it!", "자, 할 수 있어!"]},
+{"kind": "friends", "en": "here goes", "ko": "자, 간다", "note": "떨리는 일을 시작하기 직전. <b>Here goes nothing</b> 도 같은 뜻.", "ex": ["Okay, here goes. Wish me luck.", "좋아, 간다. 행운을 빌어 줘."]},
+{"kind": "friends", "en": "just for the hell of it", "ko": "그냥 재미로", "note": "별 이유 없이 해 볼 때. 거친 말투.", "ex": ["We drove to the coast just for the hell of it.", "그냥 재미로 해안까지 차 몰고 갔어."]},
+{"kind": "friends", "en": "more or less", "ko": "대략, 거의", "note": "정확하진 않지만 대체로 그렇다.", "ex": ["The job is more or less finished.", "일은 거의 끝났어."]},
+{"kind": "friends", "en": "all of a sudden", "ko": "갑자기", "note": "<b>suddenly</b> 보다 말할 때 더 흔해요.", "ex": ["All of a sudden, the lights went out.", "갑자기 불이 꺼졌어."]},
+{"kind": "friends", "en": "be okay with ___", "ko": "~해도 괜찮다", "note": "상대 의사를 확인할 때.", "ex": ["Are you okay with sharing a cabin?", "선실 같이 써도 괜찮아?"]},
+{"kind": "friends", "en": "It didn't work out.", "ko": "잘 안 됐어", "note": "관계나 일이 실패했을 때 담담하게.", "ex": ["We tried dating, but it didn't work out.", "사귀어 봤는데 잘 안 됐어."]},
+{"kind": "friends", "en": "get involved with", "ko": "~와 엮이다", "note": "사람이나 일에 깊이 관여하게 될 때.", "ex": ["Don't get involved with that crowd.", "그 무리랑 엮이지 마."]},
+{"kind": "friends", "en": "Good for you.", "ko": "잘됐다, 잘했어", "note": "상대의 좋은 일을 축하할 때. 비꼬는 말로도 써요.", "ex": ["You passed your exam? Good for you!", "시험 붙었어? 잘됐다!"]},
+{"kind": "friends", "en": "Ta-da!", "ko": "짜잔!", "note": "뭔가를 짠 하고 보여 줄 때.", "ex": ["Ta-da! I fixed it.", "짜잔! 고쳤어."]},
+{"kind": "friends", "en": "do the windows", "ko": "창문 청소를 하다", "note": "do 는 집안일 앞에 자주 붙어요. <b>do the dishes</b>.", "ex": ["Saturday I'll do the windows.", "토요일엔 창문 닦을 거야."]},
+{"kind": "friends", "en": "be supposed to", "ko": "~하기로 돼 있다", "note": "규칙, 약속, 예정. 부정은 ‘하면 안 된다’.", "ex": ["You're not supposed to park here.", "여기 주차하면 안 돼요."]},
+{"kind": "friends", "en": "just for fun", "ko": "그냥 재미로", "note": "진지한 목적 없이.", "ex": ["I learned Greek just for fun.", "그냥 재미로 그리스어 배웠어."]},
+{"kind": "friends", "en": "leave it there for a while", "ko": "당분간 거기 그대로 두다", "note": "건드리지 말고 놔둘 때.", "ex": ["Put the glue on and leave it there for a while.", "접착제 바르고 한동안 그대로 둬."]},
+{"kind": "friends", "en": "Try to imagine this.", "ko": "이걸 한번 상상해 봐", "note": "이야기나 설명을 시작할 때.", "ex": ["Try to imagine this: no internet for six weeks.", "상상해 봐. 6주 동안 인터넷 없이."]},
+{"kind": "friends", "en": "right away", "ko": "바로, 당장", "note": "<b>immediately</b> 의 구어.", "ex": ["I'll call him right away.", "바로 전화할게."]},
+{"kind": "friends", "en": "one might wonder", "ko": "궁금해할 만도 하지", "note": "점잖게 비꼬는 말투.", "ex": ["One might wonder why the boss is never here.", "사장님은 왜 늘 안 계신지 궁금할 만도 하지."]},
+{"kind": "friends", "en": "Can you believe this?", "ko": "이거 믿어져?", "note": "지금 벌어지는 일에 놀랄 때.", "ex": ["Can you believe this? Snow in April!", "이거 믿어져? 4월에 눈이야!"]},
+{"kind": "friends", "en": "the reason I ___ is...", "ko": "내가 ~한 이유는...", "note": "이유를 설명하는 틀.", "ex": ["The reason I'm late is the traffic.", "늦은 이유는 차가 막혀서야."]},
+{"kind": "friends", "en": "Seriously?", "ko": "진짜? 실화야?", "note": "믿기지 않거나 어이없을 때.", "ex": ["You lost your passport again? Seriously?", "여권 또 잃어버렸어? 실화야?"]},
+{"kind": "friends", "en": "Fine, make jokes.", "ko": "그래, 실컷 놀려라", "note": "놀림받을 때 삐친 척하는 말.", "ex": ["Fine, make jokes. I'm still not dancing.", "그래, 실컷 놀려. 그래도 춤 안 춰."]},
+{"kind": "friends", "en": "a big break", "ko": "(성공의) 큰 기회", "note": "출세나 데뷔의 계기.", "ex": ["This role could be her big break.", "이 배역이 그녀에게 큰 기회가 될 수도 있어."]},
+{"kind": "friends", "en": "need to borrow ___", "ko": "~ 좀 빌려야 해", "note": "물건을 빌릴 때 직설적으로.", "ex": ["I need to borrow your charger.", "네 충전기 좀 빌려야겠다."]},
+{"kind": "friends", "en": "Use whatever you want.", "ko": "뭐든 맘대로 써", "note": "너그럽게 허락할 때.", "ex": ["The kitchen's yours. Use whatever you want.", "부엌 마음대로 써. 뭐든 써."]},
+{"kind": "friends", "en": "Just don't ever tell me ___.", "ko": "그건 절대 나한테 말하지 마", "note": "알고 싶지 않은 정보를 막을 때. 농담조.", "ex": ["Borrow my car. Just don't ever tell me how fast you drove.", "내 차 써. 얼마나 밟았는지만 말하지 마."]},
+{"kind": "friends", "en": "Do I sense a little ___?", "ko": "혹시 좀 ~한 거야?", "note": "상대 감정을 눈치챘을 때. <b>Do I sense a little jealousy?</b>", "ex": ["Do I sense a little jealousy?", "혹시 질투하는 거야?"]},
+{"kind": "friends", "en": "Believe me, ...", "ko": "내 말 믿어", "note": "확신을 강조할 때.", "ex": ["Believe me, you don't want to eat there.", "내 말 믿어, 거기선 먹지 마."]},
+{"kind": "friends", "en": "waste time doing ___", "ko": "~하느라 시간 낭비하다", "note": "쓸데없는 일에 시간 쓸 때.", "ex": ["Don't waste time arguing.", "싸우느라 시간 낭비하지 마."]},
+{"kind": "friends", "en": "lose the ___", "ko": "~ 좀 치워, 벗어", "note": "물건이나 옷을 없애라는 구어.", "ex": ["Lose the sunglasses. It's dark in here.", "선글라스 좀 벗어. 여기 어두워."]},
+{"kind": "friends", "en": "That would work.", "ko": "그거 되겠다", "note": "제안이 괜찮을 때.", "ex": ["How about Thursday? — That would work.", "목요일 어때? — 좋아, 되겠다."]},
+{"kind": "friends", "en": "What the hell are you doing?", "ko": "대체 뭐 하는 거야?", "note": "황당한 행동에. 거친 말.", "ex": ["What the hell are you doing on the roof?", "지붕 위에서 대체 뭐 하는 거야?"]},
+{"kind": "friends", "en": "I was going for ___.", "ko": "~한 느낌을 노린 거였어", "note": "의도한 효과를 설명할 때.", "ex": ["I was going for a casual look.", "캐주얼한 느낌을 노린 거였어."]},
+{"kind": "friends", "en": "If you have to ask...", "ko": "그걸 꼭 물어봐야 알아?", "note": "답이 뻔하다는 뉘앙스.", "ex": ["Is it expensive? — If you have to ask, you can't afford it.", "비싸? — 물어봐야 알 정도면 못 사."]},
+{"kind": "friends", "en": "So what you're saying is...", "ko": "그러니까 네 말은...", "note": "상대 말을 정리하며 확인할 때.", "ex": ["So what you're saying is we have to start over?", "그러니까 처음부터 다시 하자는 거야?"]},
+{"kind": "friends", "en": "That's not exactly what ___.", "ko": "꼭 그런 건 아니야", "note": "오해를 정정할 때.", "ex": ["That's not exactly what I meant.", "내 말은 꼭 그런 뜻은 아니었어."]},
+{"kind": "friends", "en": "would kill for ___", "ko": "~라면 뭐든 하겠다", "note": "간절히 원한다는 과장.", "ex": ["I would kill for a cold beer right now.", "지금 시원한 맥주라면 뭐든 하겠어."]},
+{"kind": "friends", "en": "feel obligated to ___", "ko": "~해야 할 것 같은 부담을 느끼다", "note": "의무감 때문에 할 때.", "ex": ["Don't feel obligated to come.", "꼭 와야 한다고 부담 갖지 마."]},
+{"kind": "friends", "en": "up until ___", "ko": "~까지는 줄곧", "note": "어떤 시점 전까지 계속.", "ex": ["Up until last year, I'd never left Korea.", "작년까지는 한국을 떠나 본 적이 없었어."]},
+{"kind": "friends", "en": "Part of me wants ___, but...", "ko": "마음 한편으론 ~하고 싶지만...", "note": "마음이 갈릴 때.", "ex": ["Part of me wants to stay, but I need a change.", "마음 한편으론 남고 싶은데 변화가 필요해."]},
+{"kind": "friends", "en": "Let ___ finish.", "ko": "~ 말 끝까지 하게 둬", "note": "말을 끊는 사람에게.", "ex": ["Let her finish, please.", "그녀가 말 끝내게 좀 둬."]},
+{"kind": "friends", "en": "Call me if you change your mind.", "ko": "마음 바뀌면 전화해", "note": "거절당했을 때 여지를 남기는 말.", "ex": ["No pressure. Call me if you change your mind.", "부담 갖지 마. 마음 바뀌면 전화해."]},
+{"kind": "friends", "en": "Look at it this way.", "ko": "이렇게 생각해 봐", "note": "다른 관점을 제시할 때.", "ex": ["Look at it this way: you get a free week off.", "이렇게 생각해 봐. 공짜로 일주일 쉬는 거야."]},
+{"kind": "friends", "en": "Weren't you the guy who ___?", "ko": "너 ~했던 그 사람 아니야?", "note": "누군가를 알아보거나 과거를 들출 때.", "ex": ["Weren't you the guy who said he'd never marry?", "너 절대 결혼 안 한다던 그 사람 아니었어?"]},
+{"kind": "friends", "en": "get fired", "ko": "해고당하다", "note": "반대로 스스로 그만두는 건 <b>quit</b>.", "ex": ["He got fired for sleeping on watch.", "걔 당직 중에 자다가 잘렸어."]},
+{"kind": "friends", "en": "No one will be able to tell.", "ko": "아무도 눈치 못 챌 거야", "note": "티 안 난다고 안심시킬 때.", "ex": ["It's a small stain. No one will be able to tell.", "얼룩 작아. 아무도 모를 거야."]},
+{"kind": "friends", "en": "I've done nothing but ___ for ___.", "ko": "~ 동안 ~만 했어", "note": "지겹게 한 가지만 했을 때.", "ex": ["I've done nothing but paint for three days.", "사흘 동안 페인트칠만 했어."]},
+{"kind": "friends", "en": "get my shot", "ko": "기회를 얻다", "note": "shot 은 시도할 기회.", "ex": ["I finally got my shot at a chief mate position.", "드디어 일항사 자리에 도전할 기회를 얻었어."]},
+{"kind": "friends", "en": "blow it", "ko": "(기회를) 날리다", "note": "결정적 순간에 망칠 때.", "ex": ["I had one chance and I blew it.", "기회가 딱 한 번이었는데 날려 버렸어."]},
+{"kind": "friends", "en": "hard to tell", "ko": "판단하기 어려워", "note": "확신이 없을 때.", "ex": ["Is it going to rain? — Hard to tell.", "비 올까? — 모르겠어."]},
+{"kind": "friends", "en": "At least you got to ___.", "ko": "그래도 ~는 해 봤잖아", "note": "아쉬운 결과 속에서 위로할 때.", "ex": ["You lost, but at least you got to play.", "졌지만 그래도 뛰어는 봤잖아."]},
+{"kind": "friends", "en": "If it bothers you that much, ___.", "ko": "그렇게 신경 쓰이면 ~해", "note": "불평하는 사람에게 해결책을 줄 때.", "ex": ["If it bothers you that much, just tell him.", "그렇게 신경 쓰이면 그냥 말해."]},
+{"kind": "friends", "en": "I don't have to prove anything.", "ko": "증명할 필요 없어", "note": "자존심을 지킬 때.", "ex": ["I know I'm right. I don't have to prove anything.", "내가 맞는 거 알아. 증명할 필요 없어."]},
+{"kind": "friends", "en": "What the...?", "ko": "뭐야 이거...?", "note": "너무 놀라 말을 다 못 끝내는 감탄사.", "ex": ["What the...? Who moved my chair?", "뭐야...? 누가 내 의자 옮겼어?"]},
+{"kind": "friends", "en": "Can we talk about this later?", "ko": "이거 나중에 얘기하면 안 될까?", "note": "지금은 곤란할 때.", "ex": ["Not now. Can we talk about this later?", "지금 말고. 나중에 얘기하면 안 될까?"]},
+{"kind": "friends", "en": "I'm stuck in ___.", "ko": "~에 갇혔어, ~에 묶였어", "note": "엘리베이터, 교통 체증, 회의 등.", "ex": ["Sorry, I'm stuck in traffic.", "미안, 차가 막혀서 꼼짝 못 해."]},
+{"kind": "friends", "en": "some guy", "ko": "웬 남자", "note": "누군지 모르거나 굳이 밝히지 않을 때.", "ex": ["Some guy asked for you at the gangway.", "웬 남자가 현문에서 너 찾던데."]},
+{"kind": "friends", "en": "That had to hurt.", "ko": "저거 진짜 아팠겠다", "note": "누가 넘어지거나 망신당한 걸 봤을 때.", "ex": ["He fell right on his back. That had to hurt.", "등으로 그대로 떨어졌어. 진짜 아팠겠다."]},
+{"kind": "friends", "en": "Put ___ on the phone.", "ko": "~ 좀 바꿔 줘", "note": "전화 상대를 바꿔 달라고 할 때.", "ex": ["Put your dad on the phone.", "아빠 좀 바꿔 줘."]},
+{"kind": "friends", "en": "Like that thought never entered my mind.", "ko": "내가 그 생각을 안 해 봤을까 봐", "note": "당연히 생각해 봤다는 비꼼.", "ex": ["Ask for a raise? Like that thought never entered my mind.", "월급 올려 달라고? 내가 그 생각 안 해 봤을까 봐."]},
+{"kind": "friends", "en": "I'll go, I'll go.", "ko": "내가 할게, 내가 할게", "note": "다들 머뭇거릴 때 먼저 나서는 말.", "ex": ["Who's buying the next round? — I'll go, I'll go.", "다음 잔 누가 살래? — 내가 할게, 내가."]},
+{"kind": "friends", "en": "break down", "ko": "고장 나다 / 무너지다", "note": "차나 기계가 멈출 때, 감정이 무너질 때.", "ex": ["The generator broke down in the middle of the night.", "한밤중에 발전기가 고장 났어."]},
+{"kind": "friends", "en": "We have a winner.", "ko": "당첨! 정답!", "note": "딱 맞는 답이나 선택이 나왔을 때.", "ex": ["Chocolate cake? We have a winner.", "초콜릿 케이크? 그걸로 결정!"]},
+{"kind": "friends", "en": "way overrated", "ko": "너무 과대평가된", "note": "소문만큼 대단하지 않을 때.", "ex": ["Honestly, that restaurant is way overrated.", "솔직히 그 식당 너무 과대평가됐어."]},
+{"kind": "friends", "en": "burn out", "ko": "다 타 버리다, 지쳐 나가떨어지다", "note": "전구가 나갈 때, 사람이 번아웃될 때.", "ex": ["Take a break before you burn out.", "번아웃 오기 전에 좀 쉬어."]},
+{"kind": "friends", "en": "miss out on ___", "ko": "~를 놓치다", "note": "좋은 기회나 경험을 못 누릴 때.", "ex": ["I don't want you to miss out on the trip.", "네가 여행 놓치지 않았으면 좋겠어."]},
+{"kind": "friends", "en": "make your move", "ko": "행동에 나서다, 고백하다", "note": "기회를 잡아 먼저 움직일 때.", "ex": ["If you like her, make your move.", "좋아하면 행동으로 옮겨."]},
+{"kind": "friends", "en": "the friend zone", "ko": "친구 영역", "note": "연애 대상이 아닌 친구로만 여겨지는 상태.", "ex": ["Three years as her best friend. I'm stuck in the friend zone.", "3년째 베프야. 친구 영역에 갇혔어."]},
+{"kind": "friends", "en": "lay the groundwork", "ko": "기반을 다지다", "note": "본격적인 일 전에 사전 준비.", "ex": ["We need to lay the groundwork before the launch.", "출시 전에 기반을 다져야 해."]},
+{"kind": "friends", "en": "a little bit closer to ___", "ko": "~에 조금씩 가까워지다", "note": "목표에 다가가는 느낌.", "ex": ["Every day at sea is a little bit closer to home.", "바다에서 하루하루가 집에 조금씩 가까워지는 거야."]},
+{"kind": "friends", "en": "mess ___ up", "ko": "~를 망치다, 헷갈리게 하다", "note": "<b>mess up</b> 만으로 ‘실수하다’.", "ex": ["Don't talk to me. You'll mess up my count.", "말 걸지 마. 세던 거 헷갈려."]},
+{"kind": "friends", "en": "the right moment", "ko": "적절한 때", "note": "말을 꺼내거나 행동할 타이밍.", "ex": ["I'm waiting for the right moment to tell her.", "그녀한테 말할 타이밍 기다리는 중이야."]},
+{"kind": "friends", "en": "You're a dead man.", "ko": "너 이제 죽었다", "note": "큰일 났다는 농담 섞인 경고.", "ex": ["You broke his guitar? You're a dead man.", "걔 기타 부쉈어? 너 이제 죽었다."]},
+{"kind": "friends", "en": "You gotta promise you'll never tell ___.", "ko": "~한테 절대 말 안 한다고 약속해", "note": "비밀을 털어놓기 전에.", "ex": ["You gotta promise you'll never tell my wife.", "와이프한테 절대 말 안 한다고 약속해."]},
+{"kind": "friends", "en": "act surprised", "ko": "놀란 척하다", "note": "깜짝 파티나 비밀을 미리 알았을 때.", "ex": ["I know about the party, but I'll act surprised.", "파티 아는데 놀란 척할게."]},
+{"kind": "friends", "en": "Oh, stop it.", "ko": "아이, 그만해", "note": "칭찬에 쑥스러울 때. 진짜 그만하라는 말로도.", "ex": ["You look great. — Oh, stop it.", "너 멋지다. — 아이, 그만해."]},
+{"kind": "friends", "en": "This is so typical.", "ko": "맨날 이래, 뻔하지", "note": "늘 반복되는 일에 짜증 날 때.", "ex": ["The bus is late again. This is so typical.", "버스 또 늦어. 맨날 이래."]},
+{"kind": "friends", "en": "the last one to know", "ko": "제일 늦게 아는 사람", "note": "다 아는 걸 나만 몰랐을 때.", "ex": ["Why am I always the last one to know?", "왜 맨날 나만 제일 늦게 알아?"]},
+{"kind": "friends", "en": "Don't look at me.", "ko": "나 보지 마, 나 아니야", "note": "내 탓이 아니라고 할 때.", "ex": ["Who ate the cake? — Don't look at me.", "케이크 누가 먹었어? — 나 아니야."]},
+{"kind": "friends", "en": "This is ___'s thing.", "ko": "이건 ~ 담당이야", "note": "누가 맡은 일인지 말할 때.", "ex": ["Planning trips is my wife's thing.", "여행 계획은 와이프 담당이야."]},
+{"kind": "friends", "en": "have a crush on someone", "ko": "~를 짝사랑하다", "note": "가볍게 반한 상태.", "ex": ["I had a crush on my English teacher.", "영어 선생님을 짝사랑했었어."]},
+{"kind": "friends", "en": "for a while now", "ko": "꽤 오래전부터", "note": "계속 이어져 온 일을 말할 때.", "ex": ["I've been meaning to tell you this for a while now.", "꽤 오래전부터 이 말 하려고 했어."]},
+{"kind": "friends", "en": "on second thought", "ko": "다시 생각해 보니", "note": "마음을 바꿀 때.", "ex": ["I'll have the fish. On second thought, make it the steak.", "생선 주세요. 아니다, 스테이크로 할게요."]},
+{"kind": "friends", "en": "You owe me a ___.", "ko": "너 나한테 ~ 빚졌어", "note": "신세를 갚으라고 할 때.", "ex": ["I covered for you. You owe me a beer.", "내가 감싸 줬잖아. 맥주 한 잔 빚졌어."]},
+{"kind": "friends", "en": "turn out to be", "ko": "알고 보니 ~였다", "note": "결과가 드러났을 때.", "ex": ["The noise turned out to be a loose pipe.", "그 소리는 알고 보니 헐거운 파이프였어."]},
+{"kind": "friends", "en": "Nice going.", "ko": "잘했다 / 잘~한다", "note": "칭찬도, 실수를 비꼬는 말도 돼요.", "ex": ["You spilled it again? Nice going.", "또 쏟았어? 잘~한다."]},
+{"kind": "friends", "en": "back on track", "ko": "다시 제자리로", "note": "계획이나 상태가 정상으로 돌아올 때.", "ex": ["After the delay, we're back on track.", "지연 끝나고 다시 정상 궤도야."]},
+{"kind": "friends", "en": "That's classic.", "ko": "딱 그 사람답다, 대박이다", "note": "전형적이거나 웃긴 상황에 대한 리액션.", "ex": ["He forgot his own birthday? That's classic.", "자기 생일을 잊었어? 걔답다."]},
+{"kind": "friends", "en": "have nothing in common", "ko": "공통점이 하나도 없다", "note": "대화나 취향이 안 맞을 때.", "ex": ["We have nothing in common, but we get along.", "공통점은 하나도 없는데 잘 지내."]},
+{"kind": "friends", "en": "kind of a thing", "ko": "뭔가 있는 사이", "note": "사귀는 건 아니지만 썸이 있을 때.", "ex": ["Are you and Jake kind of a thing?", "너랑 제이크 뭔가 있는 사이야?"]},
+{"kind": "friends", "en": "get in the way of ___", "ko": "~에 방해가 되다", "note": "계획이나 관계를 막을 때.", "ex": ["Don't let work get in the way of your health.", "일 때문에 건강 해치지 마."]},
+{"kind": "friends", "en": "bring it up", "ko": "(화제를) 꺼내다", "note": "말하기 곤란한 얘기를 꺼낼 때.", "ex": ["I didn't want to bring it up at dinner.", "저녁 자리에서 그 얘기 꺼내기 싫었어."]}];
 </script>
 
 <script>
@@ -1968,6 +2269,7 @@ function load(){
   if(typeof S.rate      !== 'number')  S.rate = 0.9;
   if(!S.lastDate) S.lastDate = '';
   if(typeof S.slangFrom !== 'number') S.slangFrom = S.day;   // 슬랭이 붙기 시작한 날
+  if(typeof S.extraFrom !== 'number') S.extraFrom = S.day;   // 하루 3장(슬랭+프렌즈)으로 바뀐 날
 }
 function save(quiet){
   /* quiet = 공부한 내용이 바뀐 게 아니라 날짜만 넘어간 저장.
@@ -2019,14 +2321,29 @@ function rollover(){
 
 /* ═══════ 카드 집기 ═══════ */
 var TOTAL_DAYS = Math.ceil(DECK.length/3);
-function slangOfDay(n){          // n일째에 붙는 슬랭 2장
-  var SL = window.SLANG || [];
-  var k = n - (S.slangFrom || 1);
-  if(k < 0) return [];
-  return SL.slice(k*2, k*2+2).map(function(c, j){
-    c._id = 's' + (k*2 + j);
-    c._day = n;
-    return c;
+/* 덧붙는 카드: slangFrom~extraFrom 전날까지는 슬랭 2장,
+   extraFrom부터는 남은 슬랭 → 프렌즈 순으로 하루 3장 */
+var _plan = null, _planKey = '';
+function extraPlan(){
+  var sf = S.slangFrom || 1, ef = Math.max(S.extraFrom || sf, sf);
+  var key = sf + '/' + ef;
+  if(_plan && _planKey === key) return _plan;
+  var SL = window.SLANG || [], FR = window.FRIENDS || [];
+  var out = [], i = 0, day;
+  for(day = sf; day < ef && i < SL.length; day++){
+    for(var k=0;k<2 && i<SL.length;k++,i++){ SL[i]._id = 's'+i; out.push({c:SL[i], day:day}); }
+  }
+  var rest = [];
+  for(; i<SL.length; i++){ SL[i]._id = 's'+i; rest.push(SL[i]); }
+  for(var j=0;j<FR.length;j++){ FR[j]._id = 'f'+j; rest.push(FR[j]); }
+  day = ef;
+  for(var r=0;r<rest.length;r++){ out.push({c:rest[r], day: ef + Math.floor(r/3)}); }
+  _plan = out; _planKey = key;
+  return out;
+}
+function slangOfDay(n){          // n일째에 붙는 카드
+  return extraPlan().filter(function(p){ return p.day === n; }).map(function(p){
+    p.c._day = n; return p.c;
   });
 }
 function cardsOfDay(n){            // n일째의 3장 + 슬랭 2장
@@ -2043,12 +2360,7 @@ function allCards(){
     c._day = Math.floor(i/3)+1;
     return c;
   });
-  var SL = window.SLANG || [], from = S.slangFrom || 1;
-  return base.concat(SL.map(function(c, i){
-    c._id = 's' + i;
-    c._day = from + Math.floor(i/2);
-    return c;
-  }));
+  return base.concat(extraPlan().map(function(p){ p.c._day = p.day; return p.c; }));
 }
 function dueReviews(){
   var t = todayStr(), out = [];
@@ -2099,7 +2411,7 @@ function speak(text, btn){
 if('speechSynthesis' in window){ speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = function(){}; }
 
 /* ═══════ 카드 그리기 ═══════ */
-var KIND = { daily:'일상 회화', work:'직장·비즈니스', word:'어휘', slang:'원어민 슬랭' };
+var KIND = { daily:'일상 회화', work:'직장·비즈니스', word:'어휘', slang:'원어민 슬랭', friends:'프렌즈 표현' };
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(m){
   return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]; }); }
 
@@ -2288,7 +2600,7 @@ function renderMe(){
   document.getElementById('s1').textContent = days;
   document.getElementById('s2').textContent = learned;
   document.getElementById('s3').textContent = S.bestStreak;
-  document.getElementById('totalN').textContent = DECK.length + (window.SLANG || []).length;
+  document.getElementById('totalN').textContent = DECK.length + (window.SLANG || []).length + (window.FRIENDS || []).length;
 
   var cal = '', t = todayStr();
   for(var i = 97; i >= 0; i--){
