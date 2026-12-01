@@ -17,6 +17,7 @@
   --daily-bg:#e6f0ec; --work-bg:#e7edf6; --word-bg:#f5e8ef;
   --slang:#a4501f; --slang-bg:#f8e9df;
   --friends:#6a4fa3; --friends-bg:#ece7f6;
+  --ielts:#1f6f8b; --ielts-bg:#e2f0f5;
   --ok:#2f6d5a; --shadow:0 1px 2px rgba(20,18,14,.05),0 6px 20px rgba(20,18,14,.06);
   --radius:18px;
 }
@@ -28,6 +29,7 @@
     --daily-bg:#17241f; --work-bg:#161d29; --word-bg:#241923;
     --slang:#f0a77a; --slang-bg:#2a1d16;
     --friends:#b9a3ec; --friends-bg:#1f1a2b;
+    --ielts:#7cc6e0; --ielts-bg:#14222a;
     --ok:#7fd6b8; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
   }
 }
@@ -219,6 +221,39 @@ nav .lb{font-size:10.5px;font-weight:600;letter-spacing:.01em}
   transition:opacity .25s,transform .25s;z-index:99;white-space:nowrap;
 }
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ── IELTS ── */
+.tag.ielts{color:var(--ielts);background:var(--ielts-bg)}
+.ihint{font-size:13.5px;color:var(--dim);line-height:1.6;margin:14px 2px 0;word-break:keep-all}
+.ihint b{color:var(--ink)}
+.seg{display:flex;gap:8px;margin:14px 0 12px;flex-wrap:wrap}
+.iq{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.5}
+.iq:last-of-type{border-bottom:0}
+.iq .mini{flex:none;min-height:36px;padding:6px 12px}
+.iq span{padding-top:6px}
+.ib{font-size:15px;line-height:1.6;margin-top:12px;color:var(--dim)}
+.ib ul,.icheck{margin:6px 0 0;padding-left:20px}
+.ib li{color:var(--ink)}
+.icheck li{font-size:14.5px;line-height:1.6;margin:6px 0;word-break:keep-all}
+.itimer{font-size:44px;font-weight:700;text-align:center;margin:18px 0 2px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.itimer.go{color:var(--accent)}
+.itimer.sm{font-size:26px;margin:0;flex:1;text-align:left}
+.itimer.warn{color:#c0392b}
+.its{font-size:13px;color:var(--faint);text-align:center;margin-bottom:12px}
+.inote,.iwrite{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);
+  font:15px/1.6 -apple-system,BlinkMacSystemFont,sans-serif;padding:12px 14px;margin-top:14px;resize:vertical}
+.inote{min-height:80px}
+.iwrite{min-height:320px;margin-top:10px}
+.wbar{display:flex;gap:8px;align-items:center}
+.wcount{font-size:13px;color:var(--faint);text-align:right;margin-top:6px;font-variant-numeric:tabular-nums}
+.wcount.ok{color:var(--ok);font-weight:600}
+.iprompt{font-size:15.5px;line-height:1.65;white-space:pre-wrap;margin-top:10px}
+.mini.rec{color:#c0392b;border-color:#c0392b}
+.itbl{width:100%;border-collapse:collapse;margin-top:10px;font-size:14.5px}
+.itbl th{text-align:left;vertical-align:top;padding:10px 10px 10px 0;width:84px;font-weight:600}
+.itbl td{padding:10px 0;line-height:1.55;border-top:1px solid var(--line)}
+.itbl th{border-top:1px solid var(--line)}
+.itbl td span{color:var(--dim);font-size:13.5px}
 </style>
 
 
@@ -236,6 +271,18 @@ nav .lb{font-size:10.5px;font-weight:600;letter-spacing:.01em}
     </header>
     <div id="reviewBox"></div>
     <div id="todayBox"></div>
+  </section>
+
+  <!-- ══ IELTS ══ -->
+  <section class="view" id="v-ielts">
+    <header><div class="hline"><div class="day">IELTS General</div><div class="streak" id="iStat"></div></div></header>
+    <div class="filters" id="iTabs">
+      <button class="chip on" data-i="vocab">표현</button>
+      <button class="chip" data-i="speak">말하기</button>
+      <button class="chip" data-i="write">쓰기</button>
+      <button class="chip" data-i="guide">시험 안내</button>
+    </div>
+    <div id="iBody"></div>
   </section>
 
   <!-- ══ 듣기 ══ -->
@@ -309,7 +356,7 @@ nav .lb{font-size:10.5px;font-weight:600;letter-spacing:.01em}
     </div>
     <div class="empty" style="padding:24px 10px 10px;font-size:12px">
       하루 6개 · <span id="totalN">0</span>개 표현<br>
-      화면 <b style="color:var(--accent)">v7 · BBC 방송 연결</b><br>
+      화면 <b style="color:var(--accent)">v8 · IELTS General</b><br>
       아이폰에서는 공유 버튼 → ‘홈 화면에 추가’
     </div>
     <input type="file" id="fileIn" accept=".json,application/json" style="display:none">
@@ -319,6 +366,7 @@ nav .lb{font-size:10.5px;font-weight:600;letter-spacing:.01em}
 
 <nav><div class="nav-in">
   <button class="on" data-v="today"><span class="ic">◉</span><span class="lb">오늘</span></button>
+  <button data-v="ielts"><span class="ic">✎</span><span class="lb">IELTS</span></button>
   <button data-v="listen"><span class="ic">♪</span><span class="lb">듣기</span></button>
   <button data-v="all"><span class="ic">≡</span><span class="lb">모아보기</span></button>
   <button data-v="me"><span class="ic">◍</span><span class="lb">나</span></button>
@@ -2241,6 +2289,257 @@ window.FRIENDS = [{"kind": "friends", "en": "We should do this again.", "ko": "(
 {"kind": "friends", "en": "kind of a thing", "ko": "뭔가 있는 사이", "note": "사귀는 건 아니지만 썸이 있을 때.", "ex": ["Are you and Jake kind of a thing?", "너랑 제이크 뭔가 있는 사이야?"]},
 {"kind": "friends", "en": "get in the way of ___", "ko": "~에 방해가 되다", "note": "계획이나 관계를 막을 때.", "ex": ["Don't let work get in the way of your health.", "일 때문에 건강 해치지 마."]},
 {"kind": "friends", "en": "bring it up", "ko": "(화제를) 꺼내다", "note": "말하기 곤란한 얘기를 꺼낼 때.", "ex": ["I didn't want to bring it up at dinner.", "저녁 자리에서 그 얘기 꺼내기 싫었어."]}];
+
+/* IELTS General */
+window.IELTS_VOCAB = [
+/* 편지 표현 — Writing Task 1 */
+{t:"편지",en:"I am writing to enquire about ...",ko:"~에 대해 문의드리고자 편지를 씁니다",ex:"I am writing to enquire about the evening courses advertised on your website."},
+{t:"편지",en:"I am writing to complain about ...",ko:"~에 대해 항의하고자 편지를 씁니다",ex:"I am writing to complain about the noise from the construction site next to my flat."},
+{t:"편지",en:"I would be grateful if you could ...",ko:"~해 주시면 감사하겠습니다",ex:"I would be grateful if you could send me a copy of the schedule."},
+{t:"편지",en:"I look forward to hearing from you.",ko:"답장 기다리겠습니다",ex:"Thank you for your time. I look forward to hearing from you."},
+{t:"편지",en:"Yours faithfully / Yours sincerely",ko:"(공식) 받는 사람 이름 모를 때 / 알 때",ex:"Dear Sir or Madam ... Yours faithfully. Dear Mr Smith ... Yours sincerely."},
+{t:"편지",en:"It was great to hear from you.",ko:"(친구에게) 소식 들어서 반가웠어",ex:"Hi Tom, it was great to hear from you after such a long time."},
+{t:"편지",en:"Sorry it's taken me so long to reply.",ko:"답장이 늦어서 미안해",ex:"Sorry it's taken me so long to reply — I've been at sea for two months."},
+{t:"편지",en:"I'm afraid I won't be able to ...",ko:"유감이지만 ~하지 못할 것 같아요",ex:"I'm afraid I won't be able to attend the meeting on Friday."},
+{t:"편지",en:"I would like to apologise for ...",ko:"~에 대해 사과드리고 싶습니다",ex:"I would like to apologise for missing the appointment last week."},
+{t:"편지",en:"As a result, ...",ko:"그 결과, ~",ex:"The heating broke down twice. As a result, we had to stay in a hotel."},
+{t:"편지",en:"Please do not hesitate to contact me.",ko:"언제든 편하게 연락 주세요",ex:"If you need any further information, please do not hesitate to contact me."},
+{t:"편지",en:"I was wondering if you could ...",ko:"혹시 ~해 줄 수 있을까 해서요",ex:"I was wondering if you could recommend a good hotel near your office."},
+{t:"편지",en:"Take care and keep in touch.",ko:"(친구) 잘 지내고 연락하자",ex:"Anyway, I must go now. Take care and keep in touch."},
+{t:"편지",en:"I would appreciate it if ...",ko:"~해 주시면 감사하겠습니다",ex:"I would appreciate it if the repairs could be completed by the end of the month."},
+{t:"편지",en:"I have enclosed ...",ko:"~을 동봉했습니다",ex:"I have enclosed a copy of the receipt for your reference."},
+/* 에세이 연결어 — Writing Task 2 */
+{t:"에세이",en:"It is often argued that ...",ko:"흔히 ~라는 주장이 있다",ex:"It is often argued that working from home improves productivity."},
+{t:"에세이",en:"In my view, ...",ko:"내 생각에는",ex:"In my view, the benefits of this policy outweigh its drawbacks."},
+{t:"에세이",en:"the benefits outweigh the drawbacks",ko:"장점이 단점보다 크다",ex:"Although tourism brings problems, the benefits clearly outweigh the drawbacks."},
+{t:"에세이",en:"On the one hand ... On the other hand ...",ko:"한편으로는 ... 다른 한편으로는 ...",ex:"On the one hand, cars are convenient. On the other hand, they cause pollution."},
+{t:"에세이",en:"This is largely because ...",ko:"이는 주로 ~ 때문이다",ex:"Many young people move to cities. This is largely because of job opportunities."},
+{t:"에세이",en:"For instance, ...",ko:"예를 들어",ex:"Some jobs are dangerous. For instance, seafarers face storms and heavy machinery."},
+{t:"에세이",en:"As a consequence, ...",ko:"결과적으로",ex:"Prices have risen sharply. As a consequence, many families struggle to pay rent."},
+{t:"에세이",en:"Admittedly, ...",ko:"물론 ~인 것은 인정한다",ex:"Admittedly, online learning is cheaper, but it lacks personal contact."},
+{t:"에세이",en:"a growing number of ...",ko:"점점 더 많은 ~",ex:"A growing number of people are choosing to live alone."},
+{t:"에세이",en:"There is no doubt that ...",ko:"~라는 데는 의심의 여지가 없다",ex:"There is no doubt that smartphones have changed the way we communicate."},
+{t:"에세이",en:"To sum up, ...",ko:"요약하자면",ex:"To sum up, governments and individuals must both act to reduce waste."},
+{t:"에세이",en:"play a crucial role in ...",ko:"~에서 결정적인 역할을 하다",ex:"Parents play a crucial role in shaping children's habits."},
+{t:"에세이",en:"take steps to ...",ko:"~하기 위한 조치를 취하다",ex:"The government should take steps to reduce traffic in city centres."},
+{t:"에세이",en:"in the long run",ko:"장기적으로 보면",ex:"Investing in public transport will save money in the long run."},
+{t:"에세이",en:"a double-edged sword",ko:"양날의 검",ex:"Social media is a double-edged sword for young people."},
+{t:"에세이",en:"Whereas ...",ko:"~인 반면",ex:"Whereas older people prefer cash, the young pay mostly by phone."},
+{t:"에세이",en:"It could be argued that ...",ko:"~라고 주장할 수도 있다",ex:"It could be argued that exams do not reflect real ability."},
+{t:"에세이",en:"tackle the problem",ko:"문제를 해결하다, 다루다",ex:"Several measures could be taken to tackle the problem of obesity."},
+{t:"에세이",en:"raise awareness of ...",ko:"~에 대한 인식을 높이다",ex:"Campaigns can raise awareness of the dangers of smoking."},
+{t:"에세이",en:"have a detrimental effect on ...",ko:"~에 해로운 영향을 미치다",ex:"Long working hours can have a detrimental effect on family life."},
+/* 일과 직업 */
+{t:"일",en:"job satisfaction",ko:"직업 만족도",ex:"For many people, job satisfaction matters more than salary."},
+{t:"일",en:"work-life balance",ko:"일과 삶의 균형",ex:"Working at sea for months makes work-life balance difficult."},
+{t:"일",en:"career prospects",ko:"경력 전망, 승진 가능성",ex:"The company offers good career prospects for young officers."},
+{t:"일",en:"meet a deadline",ko:"마감을 맞추다",ex:"We worked overtime to meet the deadline."},
+{t:"일",en:"climb the career ladder",ko:"출세 사다리를 오르다, 승진하다",ex:"He climbed the career ladder from cadet to captain."},
+{t:"일",en:"job security",ko:"고용 안정성",ex:"Permanent contracts provide greater job security."},
+{t:"일",en:"gain experience",ko:"경험을 쌓다",ex:"Internships allow students to gain experience before graduating."},
+{t:"일",en:"a heavy workload",ko:"과중한 업무량",ex:"Nurses often complain about a heavy workload."},
+{t:"일",en:"apply for a position",ko:"자리에 지원하다",ex:"I am writing to apply for the position of chief officer."},
+{t:"일",en:"be made redundant",ko:"(감원으로) 해고되다",ex:"Hundreds of workers were made redundant when the factory closed."},
+{t:"일",en:"flexible working hours",ko:"유연 근무 시간",ex:"Flexible working hours help parents care for their children."},
+{t:"일",en:"remote work",ko:"원격 근무",ex:"Remote work has become common since the pandemic."},
+{t:"일",en:"a demanding job",ko:"힘든 일, 요구가 많은 일",ex:"Being a ship's officer is a demanding job."},
+{t:"일",en:"job vacancy",ko:"빈자리, 채용 공고",ex:"There are several job vacancies in the local hospital."},
+{t:"일",en:"on-the-job training",ko:"현장 교육",ex:"New staff receive two weeks of on-the-job training."},
+/* 환경 */
+{t:"환경",en:"climate change",ko:"기후 변화",ex:"Climate change is one of the greatest challenges of our time."},
+{t:"환경",en:"reduce carbon emissions",ko:"탄소 배출을 줄이다",ex:"Shipping companies are trying to reduce carbon emissions."},
+{t:"환경",en:"renewable energy",ko:"재생 에너지",ex:"Countries should invest more in renewable energy such as wind and solar."},
+{t:"환경",en:"fossil fuels",ko:"화석 연료",ex:"Our dependence on fossil fuels must be reduced."},
+{t:"환경",en:"environmentally friendly",ko:"친환경적인",ex:"Cycling is an environmentally friendly way to travel."},
+{t:"환경",en:"single-use plastics",ko:"일회용 플라스틱",ex:"Many supermarkets have banned single-use plastics."},
+{t:"환경",en:"endangered species",ko:"멸종 위기종",ex:"Strict laws are needed to protect endangered species."},
+{t:"환경",en:"air pollution",ko:"대기 오염",ex:"Air pollution in big cities causes breathing problems."},
+{t:"환경",en:"recycle household waste",ko:"생활 쓰레기를 재활용하다",ex:"Everyone should recycle household waste properly."},
+{t:"환경",en:"natural resources",ko:"천연자원",ex:"We are using natural resources faster than they can be replaced."},
+{t:"환경",en:"take public transport",ko:"대중교통을 이용하다",ex:"If more people took public transport, traffic would ease."},
+{t:"환경",en:"marine pollution",ko:"해양 오염",ex:"Oil spills are a major cause of marine pollution."},
+/* 기술 */
+{t:"기술",en:"technological advances",ko:"기술 발전",ex:"Technological advances have made communication instant."},
+{t:"기술",en:"rely heavily on ...",ko:"~에 크게 의존하다",ex:"Young people rely heavily on their smartphones."},
+{t:"기술",en:"screen time",ko:"화면 사용 시간",ex:"Parents should limit their children's screen time."},
+{t:"기술",en:"access to the internet",ko:"인터넷 접근",ex:"Many rural areas still lack reliable access to the internet."},
+{t:"기술",en:"artificial intelligence",ko:"인공지능",ex:"Artificial intelligence may replace some routine jobs."},
+{t:"기술",en:"keep in touch with",ko:"~와 연락하며 지내다",ex:"Video calls help seafarers keep in touch with their families."},
+{t:"기술",en:"online privacy",ko:"온라인 개인정보 보호",ex:"Many users do not think about their online privacy."},
+{t:"기술",en:"cutting-edge technology",ko:"최첨단 기술",ex:"The new vessel is equipped with cutting-edge technology."},
+{t:"기술",en:"be addicted to ...",ko:"~에 중독되다",ex:"Some teenagers are addicted to online games."},
+{t:"기술",en:"face-to-face communication",ko:"대면 소통",ex:"Technology cannot fully replace face-to-face communication."},
+/* 건강 */
+{t:"건강",en:"a balanced diet",ko:"균형 잡힌 식단",ex:"A balanced diet includes plenty of fruit and vegetables."},
+{t:"건강",en:"a sedentary lifestyle",ko:"앉아서 지내는 생활 방식",ex:"Office workers often lead a sedentary lifestyle."},
+{t:"건강",en:"take regular exercise",ko:"규칙적으로 운동하다",ex:"Doctors advise people to take regular exercise."},
+{t:"건강",en:"mental health",ko:"정신 건강",ex:"Long periods away from home can affect mental health."},
+{t:"건강",en:"junk food",ko:"정크푸드",ex:"Junk food should not be advertised to children."},
+{t:"건강",en:"life expectancy",ko:"기대 수명",ex:"Life expectancy has risen thanks to better healthcare."},
+{t:"건강",en:"healthcare system",ko:"의료 제도",ex:"The country's healthcare system is free for all citizens."},
+{t:"건강",en:"get enough sleep",ko:"충분히 자다",ex:"Shift workers often struggle to get enough sleep."},
+{t:"건강",en:"prevention is better than cure",ko:"예방이 치료보다 낫다",ex:"Governments should remember that prevention is better than cure."},
+{t:"건강",en:"reduce stress",ko:"스트레스를 줄이다",ex:"Walking in nature is a simple way to reduce stress."},
+/* 교육 */
+{t:"교육",en:"acquire knowledge",ko:"지식을 습득하다",ex:"Reading is one of the best ways to acquire knowledge."},
+{t:"교육",en:"higher education",ko:"고등 교육(대학 이상)",ex:"Higher education should be affordable for everyone."},
+{t:"교육",en:"practical skills",ko:"실용적인 기술",ex:"Schools should teach practical skills such as cooking and budgeting."},
+{t:"교육",en:"lifelong learning",ko:"평생 학습",ex:"Lifelong learning helps workers adapt to new technology."},
+{t:"교육",en:"distance learning",ko:"원격 학습",ex:"Distance learning allows me to study while working at sea."},
+{t:"교육",en:"vocational training",ko:"직업 훈련",ex:"Vocational training prepares students for specific jobs."},
+{t:"교육",en:"tuition fees",ko:"수업료, 등록금",ex:"Rising tuition fees discourage poorer students."},
+{t:"교육",en:"pass an exam with flying colours",ko:"시험을 우수한 성적으로 통과하다",ex:"She passed the licence exam with flying colours."},
+{t:"교육",en:"broaden one's horizons",ko:"시야를 넓히다",ex:"Studying abroad can broaden your horizons."},
+{t:"교육",en:"learn by heart",ko:"암기하다",ex:"Students should understand ideas, not just learn them by heart."},
+/* 집과 생활 */
+{t:"주거",en:"affordable housing",ko:"저렴한 주택",ex:"There is a shortage of affordable housing in big cities."},
+{t:"주거",en:"rent a flat",ko:"아파트를 세내다",ex:"We rented a flat close to the station."},
+{t:"주거",en:"landlord / tenant",ko:"집주인 / 세입자",ex:"I contacted my landlord about the broken boiler."},
+{t:"주거",en:"the cost of living",ko:"생활비",ex:"The cost of living in London is very high."},
+{t:"주거",en:"a quiet neighbourhood",ko:"조용한 동네",ex:"We moved to a quiet neighbourhood with good schools."},
+{t:"주거",en:"local amenities",ko:"지역 편의시설",ex:"The area has excellent local amenities, including parks and shops."},
+{t:"주거",en:"carry out repairs",ko:"수리를 하다",ex:"The council promised to carry out repairs within a week."},
+{t:"주거",en:"move house",ko:"이사하다",ex:"We are planning to move house next spring."},
+{t:"주거",en:"household chores",ko:"집안일",ex:"Couples should share household chores equally."},
+{t:"주거",en:"urban / rural area",ko:"도시 / 시골 지역",ex:"Young people are leaving rural areas for the city."},
+/* 교통과 여행 */
+{t:"교통·여행",en:"traffic congestion",ko:"교통 체증",ex:"Traffic congestion wastes millions of hours every year."},
+{t:"교통·여행",en:"commute to work",ko:"출퇴근하다",ex:"I commute to work by train every day."},
+{t:"교통·여행",en:"rush hour",ko:"출퇴근 시간",ex:"The roads are packed during rush hour."},
+{t:"교통·여행",en:"a tourist attraction",ko:"관광 명소",ex:"The old harbour is a popular tourist attraction."},
+{t:"교통·여행",en:"off the beaten track",ko:"관광객이 잘 안 가는 곳",ex:"We like to travel to places off the beaten track."},
+{t:"교통·여행",en:"broaden cultural understanding",ko:"문화적 이해를 넓히다",ex:"Travel helps broaden cultural understanding."},
+{t:"교통·여행",en:"book in advance",ko:"미리 예약하다",ex:"You should book in advance during the holiday season."},
+{t:"교통·여행",en:"mass tourism",ko:"대중 관광, 과잉 관광",ex:"Mass tourism can damage historic sites."},
+{t:"교통·여행",en:"public transport network",ko:"대중교통망",ex:"The city has an efficient public transport network."},
+{t:"교통·여행",en:"a delayed flight",ko:"지연된 항공편",ex:"Our flight was delayed by six hours."},
+/* 가족과 사회 */
+{t:"가족·사회",en:"extended family",ko:"대가족, 친척",ex:"In the past, extended families often lived together."},
+{t:"가족·사회",en:"generation gap",ko:"세대 차이",ex:"Technology has widened the generation gap."},
+{t:"가족·사회",en:"bring up children",ko:"아이를 키우다",ex:"Bringing up children in a big city is expensive."},
+{t:"가족·사회",en:"an ageing population",ko:"고령화 인구",ex:"An ageing population puts pressure on healthcare."},
+{t:"가족·사회",en:"community spirit",ko:"공동체 정신",ex:"Local festivals help build community spirit."},
+{t:"가족·사회",en:"do volunteer work",ko:"봉사 활동을 하다",ex:"Students should be encouraged to do volunteer work."},
+{t:"가족·사회",en:"role model",ko:"롤모델",ex:"My first captain was a great role model."},
+{t:"가족·사회",en:"peer pressure",ko:"또래 압력",ex:"Teenagers often smoke because of peer pressure."},
+{t:"가족·사회",en:"spend quality time with",ko:"~와 의미 있는 시간을 보내다",ex:"I try to spend quality time with my wife when I'm home."},
+{t:"가족·사회",en:"cultural diversity",ko:"문화적 다양성",ex:"Cultural diversity makes cities more interesting."},
+/* 돈과 소비 */
+{t:"돈·소비",en:"make ends meet",ko:"근근이 먹고살다",ex:"Many families struggle to make ends meet."},
+{t:"돈·소비",en:"save up for",ko:"~을 위해 저축하다",ex:"We are saving up for a house."},
+{t:"돈·소비",en:"a consumer society",ko:"소비 사회",ex:"In a consumer society, people buy more than they need."},
+{t:"돈·소비",en:"impulse buying",ko:"충동구매",ex:"Online shopping encourages impulse buying."},
+{t:"돈·소비",en:"value for money",ko:"가격 대비 가치",ex:"The hotel was clean and good value for money."},
+{t:"돈·소비",en:"a full refund",ko:"전액 환불",ex:"I would like to request a full refund."},
+{t:"돈·소비",en:"faulty product",ko:"불량품",ex:"I am writing about a faulty product I bought last week."},
+{t:"돈·소비",en:"well-paid job",ko:"보수가 좋은 일",ex:"A well-paid job does not always bring happiness."},
+{t:"돈·소비",en:"manage a budget",ko:"예산을 관리하다",ex:"Young people should learn how to manage a budget."},
+{t:"돈·소비",en:"pay in instalments",ko:"할부로 내다",ex:"You can pay for the course in three instalments."},
+/* 여가와 미디어 */
+{t:"여가·미디어",en:"in my spare time",ko:"여가 시간에",ex:"In my spare time, I enjoy hiking and reading."},
+{t:"여가·미디어",en:"take up a hobby",ko:"취미를 시작하다",ex:"I took up photography during my last contract."},
+{t:"여가·미디어",en:"unwind / relax",ko:"긴장을 풀다, 쉬다",ex:"Listening to music helps me unwind after a long shift."},
+{t:"여가·미디어",en:"news coverage",ko:"뉴스 보도",ex:"The storm received a lot of news coverage."},
+{t:"여가·미디어",en:"social media platforms",ko:"소셜 미디어",ex:"Social media platforms spread news very quickly."},
+{t:"여가·미디어",en:"fake news",ko:"가짜 뉴스",ex:"It is hard to tell real news from fake news online."},
+{t:"여가·미디어",en:"a sense of achievement",ko:"성취감",ex:"Finishing a marathon gave me a real sense of achievement."},
+{t:"여가·미디어",en:"keep fit",ko:"건강을 유지하다",ex:"I go to the gym on board to keep fit."},
+{t:"여가·미디어",en:"a team sport",ko:"단체 운동",ex:"Team sports teach children to cooperate."},
+{t:"여가·미디어",en:"watch something on demand",ko:"원하는 때에 골라 보다",ex:"Most people now watch films on demand."},
+/* 말하기 연결어 — Speaking */
+{t:"말하기",en:"That's an interesting question.",ko:"흥미로운 질문이네요 (생각할 시간 벌기)",ex:"That's an interesting question. I've never really thought about it before."},
+{t:"말하기",en:"I'd say that ...",ko:"제 생각엔 ~인 것 같아요",ex:"I'd say that my hometown has changed a lot in ten years."},
+{t:"말하기",en:"To be honest, ...",ko:"솔직히 말하면",ex:"To be honest, I'm not a big fan of shopping."},
+{t:"말하기",en:"It depends on ...",ko:"~에 따라 달라요",ex:"It depends on the weather, but usually I go running."},
+{t:"말하기",en:"The main reason is that ...",ko:"주된 이유는 ~예요",ex:"The main reason is that I spend most of the year at sea."},
+{t:"말하기",en:"Let me think ...",ko:"생각 좀 해 볼게요",ex:"Let me think ... I'd probably choose a quiet beach."},
+{t:"말하기",en:"What I mean is ...",ko:"제 말은 ~라는 거예요",ex:"What I mean is that money isn't everything."},
+{t:"말하기",en:"I used to ..., but now ...",ko:"예전엔 ~했는데 지금은 ~해요",ex:"I used to play football, but now I prefer swimming."},
+{t:"말하기",en:"If I remember correctly, ...",ko:"제 기억이 맞다면",ex:"If I remember correctly, it was about five years ago."},
+{t:"말하기",en:"Another thing is that ...",ko:"또 하나는 ~예요",ex:"Another thing is that public transport there is very cheap."},
+{t:"말하기",en:"Could you repeat the question, please?",ko:"질문 다시 말씀해 주시겠어요?",ex:"Sorry, could you repeat the question, please?"},
+{t:"말하기",en:"I'm not entirely sure, but ...",ko:"확실하진 않지만",ex:"I'm not entirely sure, but I think it's becoming more popular."},
+{t:"말하기",en:"Looking back, ...",ko:"돌이켜 보면",ex:"Looking back, it was the best decision I ever made."},
+{t:"말하기",en:"in the near future",ko:"가까운 미래에",ex:"I hope to move abroad in the near future."},
+{t:"말하기",en:"on the whole",ko:"대체로",ex:"On the whole, I think people are friendlier in small towns."}
+];
+
+window.IELTS_P1 = [
+{t:"일 또는 공부",q:["Do you work or are you a student?","What do you like most about your job?","Is there anything you find difficult about your work?","Would you like to change your job in the future?"]},
+{t:"고향",q:["Where is your hometown?","What do you like about it?","Has it changed much since you were a child?","Would you recommend it to visitors? Why?"]},
+{t:"집",q:["Do you live in a house or a flat?","Which room do you like best?","What would you change about your home?","Do you plan to live there for a long time?"]},
+{t:"여가",q:["What do you usually do in your free time?","Did you have the same hobbies as a child?","Do you prefer spending free time alone or with others?","Is there a hobby you'd like to try?"]},
+{t:"음식",q:["What's your favourite food?","Do you cook at home?","Is eating out popular in your country?","Has your diet changed in recent years?"]},
+{t:"날씨",q:["What's the weather like where you live?","What's your favourite season?","Does the weather affect your mood?","Do you check the weather forecast often?"]},
+{t:"휴대폰",q:["How often do you use your phone?","What do you mainly use it for?","Could you live without a phone for a week?","Do you think people use phones too much?"]},
+{t:"여행",q:["Do you like travelling?","Where did you go on your last trip?","Do you prefer travelling alone or with others?","Where would you like to go next?"]},
+{t:"운동",q:["Do you do any sport or exercise?","Which sports are popular in your country?","Did you play sports at school?","Do you prefer watching or playing sport?"]},
+{t:"음악",q:["What kind of music do you like?","When do you usually listen to music?","Have you ever learned to play an instrument?","Has your taste in music changed?"]},
+{t:"쇼핑",q:["Do you enjoy shopping?","Do you prefer shopping online or in shops?","What was the last thing you bought?","Do you ever buy things you don't need?"]},
+{t:"친구",q:["Do you have many friends?","How do you usually keep in touch with them?","Is it easy to make new friends as an adult?","What makes a good friend?"]},
+{t:"아침 일과",q:["What time do you usually get up?","What do you do first in the morning?","Are you a morning person?","Is your morning routine different at weekends?"]},
+{t:"교통",q:["How do you usually get around?","Is public transport good where you live?","Do you have a driving licence?","How could transport in your city be improved?"]},
+{t:"물·바다",q:["Do you like being near the sea?","Can you swim?","Did you go to the beach often as a child?","Would you like to live by the water?"]}
+];
+window.IELTS_P2 = [
+{c:"Describe a person who has had an important influence on your life.",b:["who this person is","how you know them","what they have done for you","and explain why they have been so important to you"],p3:["Who usually influences children more, parents or teachers?","Can famous people be good role models?","How has the role of the family changed in your country?"]},
+{c:"Describe a place you visited that you would like to go back to.",b:["where it is","when you went there","what you did there","and explain why you would like to return"],p3:["Why do people like to visit famous places?","What problems can tourism cause for local people?","Will people travel more or less in the future?"]},
+{c:"Describe a skill you learned that is useful in your work.",b:["what the skill is","how and when you learned it","how difficult it was","and explain why it is useful"],p3:["Should schools teach more practical skills?","Is it better to learn from a teacher or by yourself?","Which skills will be most important in the future?"]},
+{c:"Describe a time when you had to deal with a difficult situation.",b:["what the situation was","when and where it happened","what you did","and explain how you felt afterwards"],p3:["Why do some people stay calm under pressure?","Should children be protected from difficulties?","How do companies help employees deal with stress?"]},
+{c:"Describe a piece of technology you use every day.",b:["what it is","how long you have had it","what you use it for","and explain how your life would be different without it"],p3:["Has technology made people's lives easier or more stressful?","Do older people find it hard to use new technology?","Should children's use of technology be limited?"]},
+{c:"Describe a goal you hope to achieve in the next few years.",b:["what the goal is","why you chose it","what you are doing to achieve it","and explain how you will feel when you achieve it"],p3:["Is it important for young people to set goals?","Why do some people give up on their goals?","Do people's goals change as they get older?"]},
+{c:"Describe a celebration you enjoyed.",b:["what the celebration was","where it took place","who was there","and explain why you enjoyed it"],p3:["Why are traditional celebrations important?","Do people spend too much money on celebrations?","How have weddings changed in your country?"]},
+{c:"Describe a journey that took longer than expected.",b:["where you were going","how you travelled","why it took so long","and explain how you felt about it"],p3:["What are the main causes of delays when travelling?","Is air travel still the best way to travel long distances?","How could public transport be made more reliable?"]},
+{c:"Describe a book or film that made you think.",b:["what it was","when you read or watched it","what it was about","and explain why it made you think"],p3:["Do people read less than in the past?","Should films be used in education?","Why are some stories popular all over the world?"]},
+{c:"Describe a job you would like to do in the future.",b:["what the job is","what it involves","what skills it needs","and explain why you would like to do it"],p3:["What makes a job satisfying?","Is it better to stay in one job or change jobs often?","How will work change in the next twenty years?"]},
+{c:"Describe a time you helped someone.",b:["who you helped","what the problem was","how you helped them","and explain how you felt"],p3:["Are people less helpful to strangers than before?","Should volunteering be compulsory for students?","Who should help elderly people, families or the government?"]},
+{c:"Describe a meal you remember well.",b:["what you ate","where you had it","who you were with","and explain why you remember it"],p3:["How have eating habits changed in your country?","Is fast food a serious problem?","Why do families eat together less often now?"]},
+{c:"Describe an object that is important to you.",b:["what it is","how you got it","how long you have had it","and explain why it is important to you"],p3:["Why do people keep old things?","Are people today too focused on possessions?","Do young people value different things than older people?"]},
+{c:"Describe a time you were very busy.",b:["when it was","what you had to do","how you managed your time","and explain how you felt"],p3:["Why are people busier today than in the past?","Is it good to be busy all the time?","How can people improve their time management?"]},
+{c:"Describe a natural place you enjoyed visiting.",b:["where it is","how you got there","what you saw","and explain why you enjoyed it"],p3:["Why should natural areas be protected?","Do city people need more contact with nature?","Who is responsible for protecting the environment?"]},
+{c:"Describe a piece of advice you received.",b:["what the advice was","who gave it to you","when you received it","and explain whether it was useful"],p3:["Who do young people usually ask for advice?","Is advice from the internet reliable?","Why do some people find it hard to accept advice?"]},
+{c:"Describe a time you learned something new from a foreigner.",b:["who the person was","where you met","what you learned","and explain why it was interesting"],p3:["What are the benefits of working with people from other countries?","Can misunderstandings happen between cultures?","Is learning foreign languages still important with translation apps?"]},
+{c:"Describe a change you would like to make in your life.",b:["what the change is","why you want to make it","how you will do it","and explain how it would affect your life"],p3:["Why are some people afraid of change?","Is it easier for young people to change their lives?","What changes have happened in your country recently?"]},
+{c:"Describe a team you have been part of.",b:["what the team was","what you did together","what your role was","and explain whether you enjoyed being in it"],p3:["What makes a good team leader?","Is teamwork more important than individual talent?","How do children learn to work in teams?"]},
+{c:"Describe a time you made a decision you were happy with.",b:["what the decision was","when you made it","why you made it","and explain why you were happy with it"],p3:["Do people make better decisions when they are older?","Should parents make decisions for teenagers?","Why do some people find decisions difficult?"]}
+];
+window.IELTS_W1 = [
+{k:"공식",q:"You recently bought a product online, but it arrived damaged.\nWrite a letter to the company. In your letter:\n• describe what you bought\n• explain what was wrong with it\n• say what you would like the company to do",o:"Dear Sir or Madam,"},
+{k:"반공식",q:"Your neighbour has been making a lot of noise late at night.\nWrite a letter to your neighbour. In your letter:\n• explain the problem\n• describe how it is affecting you\n• suggest a solution",o:"Dear Mr ...,"},
+{k:"비공식",q:"A friend is planning to visit your country for the first time.\nWrite a letter to your friend. In your letter:\n• suggest the best time to visit\n• recommend some places to go\n• offer to help with their trip",o:"Dear ...,"},
+{k:"공식",q:"You saw an advertisement for a part-time evening course at a local college.\nWrite a letter to the college. In your letter:\n• say which course you are interested in\n• explain why you want to take it\n• ask for some information about the course",o:"Dear Sir or Madam,"},
+{k:"반공식",q:"You will be away from work for two weeks because of a family matter.\nWrite a letter to your manager. In your letter:\n• explain why you need time off\n• say when you will be away\n• suggest how your work can be covered",o:"Dear Ms ...,"},
+{k:"비공식",q:"A friend has invited you to their wedding, but you cannot attend.\nWrite a letter to your friend. In your letter:\n• thank them for the invitation\n• explain why you cannot come\n• suggest another way to celebrate together",o:"Dear ...,"},
+{k:"공식",q:"You stayed at a hotel recently and left a personal item in your room.\nWrite a letter to the hotel manager. In your letter:\n• give details of your stay\n• describe the item\n• explain how you would like it returned",o:"Dear Sir or Madam,"},
+{k:"공식",q:"There is a problem with the public transport in your area.\nWrite a letter to the local council. In your letter:\n• describe the problem\n• explain how it affects local people\n• suggest what the council should do",o:"Dear Sir or Madam,"},
+{k:"반공식",q:"Your landlord has not repaired the heating in your flat.\nWrite a letter to your landlord. In your letter:\n• describe the problem\n• explain what you have already done\n• say what you want the landlord to do and by when",o:"Dear Mr ...,"},
+{k:"비공식",q:"You have recently moved to a new city.\nWrite a letter to a friend. In your letter:\n• describe your new home\n• say what you like and dislike about the city\n• invite your friend to visit",o:"Dear ...,"},
+{k:"공식",q:"You want to apply for a job you saw advertised in a newspaper.\nWrite a letter to the employer. In your letter:\n• say which job you are applying for\n• describe your relevant experience\n• explain when you are available for an interview",o:"Dear Sir or Madam,"},
+{k:"반공식",q:"You borrowed a book from a colleague and damaged it.\nWrite a letter to your colleague. In your letter:\n• explain what happened\n• apologise\n• say what you will do about it",o:"Dear ...,"},
+{k:"비공식",q:"A friend has asked for advice about learning English.\nWrite a letter to your friend. In your letter:\n• describe how you learn English\n• suggest some useful methods\n• offer to help",o:"Dear ...,"},
+{k:"공식",q:"Your company is organising a training course and has asked staff for suggestions.\nWrite a letter to your training manager. In your letter:\n• suggest a topic for the course\n• explain why it would be useful\n• say how the course should be organised",o:"Dear Mr ...,"}
+];
+window.IELTS_W2 = [
+{k:"의견",q:"Some people believe that working from home is better for employees than working in an office.\nTo what extent do you agree or disagree?"},
+{k:"양쪽 논의",q:"Some people think children should start school at a very young age, while others believe they should stay at home until they are older.\nDiscuss both views and give your own opinion."},
+{k:"장단점",q:"More and more people are choosing to live alone.\nWhat are the advantages and disadvantages of this trend?"},
+{k:"문제·해결",q:"In many cities, traffic congestion is becoming a serious problem.\nWhat are the causes of this problem, and what can be done to solve it?"},
+{k:"의견",q:"Some people say that the government should spend more money on public transport and less on building roads.\nTo what extent do you agree or disagree?"},
+{k:"양쪽 논의",q:"Some people prefer to spend their money on experiences such as travel, while others prefer to buy possessions.\nDiscuss both views and give your own opinion."},
+{k:"두 질문",q:"Many people today spend a lot of time on social media.\nWhy is this? Is it a positive or negative development?"},
+{k:"장단점",q:"Many young people now work for several years before going to university.\nDo the advantages of this outweigh the disadvantages?"},
+{k:"문제·해결",q:"In many countries, people are becoming less physically active.\nWhy is this happening, and what can be done about it?"},
+{k:"의견",q:"Some people think that famous sports stars and entertainers are paid too much money.\nTo what extent do you agree or disagree?"},
+{k:"양쪽 논의",q:"Some people believe that older workers are more valuable to a company, while others think younger workers are better.\nDiscuss both views and give your own opinion."},
+{k:"두 질문",q:"More people are moving from the countryside to cities.\nWhat problems does this cause? How can they be solved?"},
+{k:"의견",q:"Some people believe that it is the responsibility of individuals, not governments, to protect the environment.\nTo what extent do you agree or disagree?"},
+{k:"장단점",q:"Many companies now allow employees to choose their own working hours.\nWhat are the advantages and disadvantages of this?"},
+{k:"두 질문",q:"In some families, both parents work full-time and spend little time with their children.\nWhat effects does this have? What can be done to help these families?"},
+{k:"의견",q:"Some people think that learning a foreign language is no longer necessary because of translation technology.\nTo what extent do you agree or disagree?"},
+{k:"양쪽 논의",q:"Some people believe that jobs that keep people away from their families for long periods, such as working at sea, should be better paid. Others think pay should depend only on skills.\nDiscuss both views and give your own opinion."},
+{k:"문제·해결",q:"Many people find it difficult to save money.\nWhy is this, and what can be done to encourage people to save?"}
+];
+
 </script>
 
 <script>
@@ -2666,9 +2965,9 @@ function onTap(e){
   var nv = (t && t.closest) ? t.closest('nav button') : null;
   if(nv) go(nv.getAttribute('data-v'), nv);
 
-  var chip = (t && t.closest) ? t.closest('.chip') : null;
+  var chip = (t && t.closest) ? t.closest('#v-all .chip') : null;
   if(chip){
-    var chips = document.querySelectorAll('.chip');
+    var chips = document.querySelectorAll('#v-all .chip');
     for(var i=0;i<chips.length;i++) chips[i].classList.remove('on');
     chip.classList.add('on');
     filter = chip.getAttribute('data-f');
@@ -2676,6 +2975,322 @@ function onTap(e){
   }
 }
 document.addEventListener('click', onTap, false);
+
+/* ═══════ IELTS General ═══════ */
+var IV = window.IELTS_VOCAB || [];
+var iTab = 'vocab', iSpeakMode = 'p1', iWriteTask = 1;
+var iP1 = -1, iP2 = -1;
+var iTimer = null, iRec = null, iRecChunks = [], iAudioURL = '';
+
+function iState(){
+  if(!S.ielts || typeof S.ielts !== 'object') S.ielts = {};
+  var I = S.ielts;
+  if(typeof I.next !== 'number') I.next = 0;
+  if(!I.newIds) I.newIds = [];
+  if(!I.doneToday) I.doneToday = {};
+  if(I.date !== todayStr()){
+    I.date = todayStr();
+    I.doneToday = {};
+    I.newIds = [];
+    for(var n = I.next; n < IV.length && I.newIds.length < 5; n++) I.newIds.push(n);
+    save(true);
+  }
+  return I;
+}
+function speakGB(text, btn){
+  if(!('speechSynthesis' in window)){ toast('이 브라우저는 소리를 지원하지 않아요'); return; }
+  try{
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-GB'; u.rate = S.rate;
+    var vs = speechSynthesis.getVoices(), pick = null;
+    for(var i=0;i<vs.length;i++){ if(vs[i].lang && vs[i].lang.indexOf('en-GB') === 0){ pick = vs[i]; break; } }
+    if(!pick) for(var j=0;j<vs.length;j++){ if(vs[j].lang && vs[j].lang.indexOf('en') === 0){ pick = vs[j]; break; } }
+    if(pick) u.voice = pick;
+    if(btn){ btn.classList.add('on'); u.onend = u.onerror = function(){ btn.classList.remove('on'); }; }
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+function iStopTimer(){ if(iTimer){ clearInterval(iTimer); iTimer = null; } }
+function mmss(s){ s = Math.max(0, s|0); return Math.floor(s/60) + ':' + ('0' + (s%60)).slice(-2); }
+function buzz(){ try{ if(navigator.vibrate) navigator.vibrate([200,100,200]); }catch(e){} }
+
+function renderIelts(){
+  var chips = document.querySelectorAll('#iTabs .chip');
+  for(var i=0;i<chips.length;i++) chips[i].classList.toggle('on', chips[i].getAttribute('data-i') === iTab);
+  if(iTab !== 'speak' && iTab !== 'write') iStopTimer();
+  if(iTab === 'vocab') iRenderVocab();
+  else if(iTab === 'speak') iRenderSpeak();
+  else if(iTab === 'write') iRenderWrite();
+  else iRenderGuide();
+}
+
+/* ── 표현 ── */
+function iCardHTML(n, isRev){
+  var c = IV[n];
+  return '<article class="card icard" data-n="' + n + '">' +
+    '<span class="tag ielts">IELTS · ' + esc(c.t) + (isRev ? ' · 복습' : '') + '</span>' +
+    '<div class="en">' + esc(c.en) + '</div>' +
+    '<div class="row">' +
+      '<button class="mini spk" data-ia="say">🔊</button>' +
+      '<button class="mini solid" data-ia="flip">뜻 보기</button>' +
+    '</div>' +
+    '<div class="back">' +
+      '<div class="ko">' + esc(c.ko) + '</div>' +
+      '<div class="ex"><div class="pair"><div class="e">' + esc(c.ex) + '</div></div></div>' +
+      '<div class="judge">' +
+        '<button class="no" data-ia="no">아직 헷갈려요</button>' +
+        '<button class="yes" data-ia="yes">외웠어요</button>' +
+      '</div>' +
+    '</div>' +
+  '</article>';
+}
+function iRenderVocab(){
+  var I = iState(), t = todayStr(), box = document.getElementById('iBody');
+  var rev = [];
+  for(var n=0;n<IV.length;n++){
+    var st = S.cards['i'+n];
+    if(!st || !st.due || I.doneToday[n] || I.newIds.indexOf(n) >= 0) continue;
+    if(dayDiff(st.due, t) >= 0) rev.push(n);
+  }
+  var fresh = I.newIds.filter(function(n){ return !I.doneToday[n]; });
+  var learned = 0;
+  for(var k=0;k<IV.length;k++){ var s2 = S.cards['i'+k]; if(s2 && s2.box >= 3) learned++; }
+  document.getElementById('iStat').textContent = Math.min(I.next, IV.length) + ' / ' + IV.length + '개 봄';
+  var h = '<div class="ihint">Writing·Speaking 점수에 바로 쓰이는 <b>주제별 짝꿍 표현</b>이에요. 하루 5개, 소리는 영국식으로 읽어 줘요.</div>';
+  if(rev.length) h += '<div class="sec-t">먼저 복습 <span>· ' + rev.length + '장</span></div>' + rev.map(function(n){ return iCardHTML(n, true); }).join('');
+  if(fresh.length){
+    h += '<div class="sec-t">오늘의 IELTS ' + I.newIds.length + '개 <span>· ' + fresh.length + '장 남음</span></div>' + fresh.map(function(n){ return iCardHTML(n, false); }).join('');
+  } else if(I.next >= IV.length){
+    h += '<div class="finish"><div class="big">🎓</div><div class="t">IELTS 표현 ' + IV.length + '개를 다 봤어요</div><div class="s">외운 표현 ' + learned + '개 · 이제 복습만 나와요.</div></div>';
+  } else {
+    h += '<div class="finish"><div class="big">🌿</div><div class="t">오늘 IELTS 몫 끝</div>' +
+      '<div class="row" style="justify-content:center;margin-top:20px"><button class="mini" data-ia="more">5개 더 볼래요</button></div></div>';
+  }
+  box.innerHTML = h;
+}
+
+/* ── 말하기 ── */
+function iRenderSpeak(){
+  var P1 = window.IELTS_P1 || [], P2 = window.IELTS_P2 || [];
+  if(iP1 < 0) iP1 = Math.floor(Math.random() * P1.length);
+  if(iP2 < 0) iP2 = Math.floor(Math.random() * P2.length);
+  document.getElementById('iStat').textContent = '11–14분 · 3파트';
+  var h = '<div class="seg"><button class="chip' + (iSpeakMode==='p1'?' on':'') + '" data-ia="mode" data-m="p1">Part 1 · 짧은 문답</button>' +
+          '<button class="chip' + (iSpeakMode==='p2'?' on':'') + '" data-ia="mode" data-m="p2">Part 2·3 · 2분 말하기</button></div>';
+  if(iSpeakMode === 'p1'){
+    var p = P1[iP1];
+    h += '<div class="card"><span class="tag ielts">Part 1 · ' + esc(p.t) + '</span>' +
+      p.q.map(function(q){ return '<div class="iq"><button class="mini spk" data-ia="sayq">🔊</button><span>' + esc(q) + '</span></div>'; }).join('') +
+      '<div class="note">한 질문에 <b>2~3문장</b>: 답 → 이유 → 짧은 예. "Yes." 로 끝내면 점수가 안 나와요.</div>' +
+      '<div class="row"><button class="mini" data-ia="nextp1">다른 주제</button></div></div>';
+  } else {
+    var c = P2[iP2];
+    h += '<div class="card"><span class="tag ielts">Part 2 · 큐카드</span>' +
+      '<div class="en" style="font-size:19px">' + esc(c.c) + '</div>' +
+      '<div class="ib">You should say:<ul>' + c.b.map(function(b){ return '<li>' + esc(b) + '</li>'; }).join('') + '</ul></div>' +
+      '<div class="itimer" id="iT">1:00</div><div class="its" id="iTs">준비 1분 → 말하기 2분</div>' +
+      '<div class="row" style="justify-content:center"><button class="mini solid" data-ia="p2go" id="p2go">준비 시작</button><button class="mini" data-ia="p2stop">멈춤</button></div>' +
+      '<textarea class="inote" placeholder="준비 1분 동안 키워드만 메모 (실제 시험에서도 메모지를 줘요)"></textarea>' +
+      '</div>' +
+      '<div class="card"><span class="tag ielts">Part 3 · 토론</span>' +
+      c.p3.map(function(q){ return '<div class="iq"><button class="mini spk" data-ia="sayq">🔊</button><span>' + esc(q) + '</span></div>'; }).join('') +
+      '<div class="note">Part 3는 내 얘기보다 <b>사회 전반</b>으로. 의견 → 이유 → 예 → 반대쪽 한마디.</div>' +
+      '<div class="row"><button class="mini" data-ia="nextp2">다른 카드</button></div></div>';
+  }
+  h += '<div class="card"><span class="tag ielts">녹음해서 들어 보기</span>' +
+    '<div class="row"><button class="mini solid" data-ia="rec" id="recBtn">● 녹음 시작</button></div>' +
+    '<div id="recOut"></div>' +
+    '<div class="note">녹음은 이 화면에서만 들을 수 있고 저장되지 않아요. 남겨 두려면 폰 <b>음성 메모</b>를 쓰세요.</div></div>';
+  document.getElementById('iBody').innerHTML = h;
+  if(iAudioURL) document.getElementById('recOut').innerHTML = '<audio controls src="' + iAudioURL + '" style="width:100%;margin-top:12px"></audio>';
+}
+function p2Start(){
+  iStopTimer();
+  var phase = 'prep', left = 60;
+  var T = document.getElementById('iT'), Ts = document.getElementById('iTs');
+  function tick(){
+    if(!document.getElementById('iT')){ iStopTimer(); return; }
+    T.textContent = mmss(left);
+    if(left <= 0){
+      buzz();
+      if(phase === 'prep'){ phase = 'talk'; left = 120; Ts.textContent = '말하기 2분 — 시작하세요'; T.classList.add('go'); toast('이제 말하기 2분'); }
+      else { iStopTimer(); T.textContent = '끝'; T.classList.remove('go'); Ts.textContent = '수고했어요. Part 3 질문으로 넘어가세요'; return; }
+    }
+    left--;
+  }
+  Ts.textContent = '준비 1분 — 키워드만 메모하세요';
+  tick(); iTimer = setInterval(tick, 1000);
+}
+function recToggle(btn){
+  if(iRec && iRec.state === 'recording'){ iRec.stop(); return; }
+  if(!navigator.mediaDevices || !window.MediaRecorder){ toast('이 화면에선 녹음이 안 돼요. 음성 메모를 써 주세요'); return; }
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+    iRecChunks = [];
+    iRec = new MediaRecorder(stream);
+    iRec.ondataavailable = function(e){ if(e.data && e.data.size) iRecChunks.push(e.data); };
+    iRec.onstop = function(){
+      stream.getTracks().forEach(function(t){ t.stop(); });
+      if(iAudioURL) URL.revokeObjectURL(iAudioURL);
+      iAudioURL = URL.createObjectURL(new Blob(iRecChunks, {type: iRec.mimeType || 'audio/mp4'}));
+      var b = document.getElementById('recBtn'); if(b){ b.textContent = '● 다시 녹음'; b.classList.remove('rec'); }
+      var o = document.getElementById('recOut'); if(o) o.innerHTML = '<audio controls src="' + iAudioURL + '" style="width:100%;margin-top:12px"></audio>';
+    };
+    iRec.start();
+    btn.textContent = '■ 녹음 멈추기'; btn.classList.add('rec');
+  }).catch(function(){ toast('마이크를 쓸 수 없어요. 설정에서 허용하거나 음성 메모를 써 주세요'); });
+}
+
+/* ── 쓰기 ── */
+function wKey(){ return 'eng3_ielts_w' + iWriteTask; }
+function wLoad(){
+  try{ return JSON.parse(localStorage.getItem(wKey()) || 'null') || {}; }catch(e){ return {}; }
+}
+function wSave(o){ try{ localStorage.setItem(wKey(), JSON.stringify(o)); }catch(e){} }
+function wordCount(s){ var m = String(s || '').trim().match(/[A-Za-z0-9'’-]+/g); return m ? m.length : 0; }
+function iRenderWrite(){
+  var list = iWriteTask === 1 ? (window.IELTS_W1 || []) : (window.IELTS_W2 || []);
+  var d = wLoad();
+  if(typeof d.idx !== 'number' || d.idx >= list.length){ d.idx = Math.floor(Math.random() * list.length); d.text = d.text || ''; wSave(d); }
+  var p = list[d.idx], min = iWriteTask === 1 ? 150 : 250, mins = iWriteTask === 1 ? 20 : 40;
+  document.getElementById('iStat').textContent = '60분 · 2과제';
+  var check = iWriteTask === 1 ? [
+      '세 가지 bullet 을 <b>빠짐없이</b> 다뤘나요?',
+      '받는 사람에 맞는 말투인가요? (공식 · 반공식 · 친구)',
+      '첫 줄에 편지 쓰는 <b>목적</b>을 밝혔나요?',
+      '끝인사가 맞나요? Dear Sir or Madam → Yours faithfully, 이름을 알면 Yours sincerely, 친구면 Best wishes',
+      '문단을 나눴나요? (인사 · bullet 하나당 한 문단 · 마무리)'
+    ] : [
+      '질문이 묻는 것에 <b>전부</b> 답했나요? (두 질문형은 둘 다)',
+      '서론에서 내 입장을 분명히 밝혔나요?',
+      '본론 2문단, 문단마다 주장 하나 + 이유 + 예',
+      '결론에서 입장을 다시 정리했나요? (새 주장은 넣지 않기)',
+      '같은 단어 반복 대신 바꿔 말하기(paraphrase)를 했나요?',
+      '마지막 3분은 철자·시제·관사 점검에 남기기'
+    ];
+  var h = '<div class="seg"><button class="chip' + (iWriteTask===1?' on':'') + '" data-ia="task" data-t="1">Task 1 · 편지</button>' +
+          '<button class="chip' + (iWriteTask===2?' on':'') + '" data-ia="task" data-t="2">Task 2 · 에세이</button></div>' +
+    '<div class="card"><span class="tag ielts">Task ' + iWriteTask + ' · ' + esc(p.k) + ' · ' + mins + '분 · ' + min + '단어 이상</span>' +
+      '<div class="iprompt">' + esc(p.q) + '</div>' +
+      (p.o ? '<div class="its" style="text-align:left">첫 줄: ' + esc(p.o) + '</div>' : '') +
+      '<div class="row"><button class="mini" data-ia="wnext">다른 문제</button></div></div>' +
+    '<div class="card">' +
+      '<div class="wbar"><div class="itimer sm" id="wT">' + mmss(mins*60) + '</div>' +
+        '<button class="mini solid" data-ia="wgo" data-s="' + (mins*60) + '">시간 재기</button><button class="mini" data-ia="wstop">멈춤</button></div>' +
+      '<textarea class="iwrite" id="wTxt" placeholder="여기에 영어로 써 보세요. 자동 저장돼요." autocapitalize="sentences" spellcheck="false">' + esc(d.text || '') + '</textarea>' +
+      '<div class="wcount" id="wCnt"></div>' +
+      '<div class="row"><button class="mini solid" data-ia="wcopy">첨삭용으로 복사</button><button class="mini" data-ia="wclear">지우기</button></div>' +
+      '<div class="note">복사한 다음 Claude 대화창에 붙여 넣으면 IELTS 채점 기준 네 가지로 점수와 고칠 점을 받을 수 있어요.</div>' +
+    '</div>' +
+    '<div class="card"><span class="tag ielts">내기 전 점검</span><ul class="icheck">' + check.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul></div>';
+  document.getElementById('iBody').innerHTML = h;
+  var ta = document.getElementById('wTxt');
+  function upd(){
+    var n = wordCount(ta.value), el = document.getElementById('wCnt');
+    el.textContent = n + '단어 / 최소 ' + min;
+    el.classList.toggle('ok', n >= min);
+  }
+  ta.addEventListener('input', function(){ var o = wLoad(); o.text = ta.value; wSave(o); upd(); });
+  upd();
+}
+function wTimerStart(secs){
+  iStopTimer();
+  var left = secs, T = document.getElementById('wT');
+  function tick(){
+    if(!document.getElementById('wT')){ iStopTimer(); return; }
+    T.textContent = mmss(left);
+    T.classList.toggle('warn', left <= 180 && left > 0);
+    if(left <= 0){ iStopTimer(); buzz(); toast('시간 끝! 마지막 점검'); T.textContent = '끝'; return; }
+    left--;
+  }
+  tick(); iTimer = setInterval(tick, 1000);
+}
+function wCopy(){
+  var list = iWriteTask === 1 ? IELTS_W1 : IELTS_W2, d = wLoad(), p = list[d.idx];
+  var txt = 'IELTS General Training Writing Task ' + iWriteTask + '\n\n[문제]\n' + p.q + '\n\n[내 답안 · ' + wordCount(d.text) + '단어]\n' + (d.text || '') +
+    '\n\n위 답안을 IELTS 채점 기준 4가지(' + (iWriteTask === 1 ? 'Task Achievement' : 'Task Response') +
+    ', Coherence and Cohesion, Lexical Resource, Grammatical Range and Accuracy)로 각각 밴드 점수를 매기고, 점수를 올리려면 무엇을 고쳐야 하는지 문장 단위로 알려줘.';
+  function fallback(){
+    var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); toast('복사했어요'); }catch(e){ toast('복사가 안 돼요. 글을 길게 눌러 복사해 주세요'); }
+    ta.remove();
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function(){ toast('복사했어요 · Claude에 붙여 넣으세요'); }, fallback);
+  else fallback();
+}
+
+/* ── 시험 안내 ── */
+function iRenderGuide(){
+  document.getElementById('iStat').textContent = '총 2시간 45분';
+  document.getElementById('iBody').innerHTML =
+  '<div class="card"><span class="tag ielts">시험 구성 · General Training</span>' +
+  '<table class="itbl">' +
+  '<tr><th>Listening</th><td>약 30분 · 40문항 · 4파트<br><span>대화 2개 + 혼자 말하기 2개. Academic과 같아요.</span></td></tr>' +
+  '<tr><th>Reading</th><td>60분 · 40문항 · 3섹션<br><span>생활 안내문·광고 → 직장 관련 글 → 일반 주제의 긴 글 1편</span></td></tr>' +
+  '<tr><th>Writing</th><td>60분 · 2과제<br><span>Task 1 편지 150단어+ (약 20분)<br>Task 2 에세이 250단어+ (약 40분) — <b>배점이 Task 1의 두 배</b></span></td></tr>' +
+  '<tr><th>Speaking</th><td>11–14분 · 3파트 · 시험관과 1:1<br><span>Part 1 짧은 문답 → Part 2 큐카드 2분 → Part 3 토론</span></td></tr>' +
+  '</table>' +
+  '<div class="note">점수는 영역별 0~9 밴드, 전체 점수는 네 영역 평균을 0.5 단위로 반올림해요. Listening·Reading·Writing은 같은 날 쉬는 시간 없이 보고, Speaking은 같은 날 또는 앞뒤 며칠 안에 따로 봐요.</div></div>' +
+  '<div class="card"><span class="tag ielts">이 앱으로 하는 하루</span><ul class="icheck">' +
+  '<li><b>오늘 탭</b> 6장: 말이 막히지 않게 하는 기초 체력</li>' +
+  '<li><b>IELTS 표현</b> 5장: Writing·Speaking에서 쓸 짝꿍 표현</li>' +
+  '<li><b>말하기</b>: Part 1 주제 하나 또는 Part 2 카드 하나를 녹음하고 들어 보기</li>' +
+  '<li><b>쓰기</b>: 주 2~3번. 편지와 에세이를 번갈아 쓰고 Claude에게 첨삭받기</li>' +
+  '</ul></div>' +
+  '<div class="card"><span class="tag ielts">앱 밖에서 꼭 할 것</span><ul class="icheck">' +
+  '<li>Listening·Reading은 <b>케임브리지 공식 기출(Cambridge IELTS 시리즈)의 General Training 편</b>으로 시간 재고 풀기. 주말에 한 회씩.</li>' +
+  '<li>틀린 문제는 왜 틀렸는지 한 줄씩 적어 두기 — 같은 함정에 또 빠지지 않게.</li>' +
+  '<li>시험 전 2~3주는 네 영역 모의고사를 실제 순서와 시간대로.</li>' +
+  '</ul></div>' +
+  '<div class="card"><span class="tag ielts">말투 주의</span><div class="note" style="margin-top:4px">오늘 탭의 슬랭과 프렌즈 표현은 일상 대화용이에요. <b>Writing에는 쓰지 마세요.</b> Speaking에서도 no cap, it slaps 같은 말 대신 I\'d say, to be honest 정도가 안전해요. 친구에게 쓰는 편지(Task 1 비공식)에서는 가벼운 구어체가 괜찮아요.</div></div>';
+}
+
+/* ── 누르기 ── */
+document.getElementById('iTabs').addEventListener('click', function(e){
+  var b = e.target.closest && e.target.closest('[data-i]'); if(!b) return;
+  iTab = b.getAttribute('data-i'); renderIelts(); window.scrollTo(0, 0);
+});
+document.getElementById('iBody').addEventListener('click', function(e){
+  var b = e.target.closest && e.target.closest('[data-ia]'); if(!b) return;
+  var a = b.getAttribute('data-ia'), card = b.closest('.card');
+  if(a === 'flip'){ card.classList.toggle('open'); b.textContent = card.classList.contains('open') ? '뜻 감추기' : '뜻 보기';
+    if(card.classList.contains('open') && S.autoSpeak) speakGB(IV[+card.getAttribute('data-n')].en, card.querySelector('[data-ia=say]')); }
+  else if(a === 'say'){ speakGB(IV[+card.getAttribute('data-n')].en, b); }
+  else if(a === 'sayq'){ speakGB(b.nextSibling.textContent, b); }
+  else if(a === 'yes' || a === 'no'){
+    var n = +card.getAttribute('data-n'), I = iState();
+    grade('i' + n, a === 'yes');
+    I.doneToday[n] = 1;
+    if(n >= I.next) I.next = n + 1;
+    save();
+    card.classList.add('done');
+    setTimeout(iRenderVocab, 280);
+  }
+  else if(a === 'more'){
+    var I2 = iState(), add = 0;
+    for(var k = I2.next; k < IV.length && add < 5; k++){ if(I2.newIds.indexOf(k) < 0){ I2.newIds.push(k); add++; } }
+    save(); iRenderVocab(); toast('5개 더 열었어요');
+  }
+  else if(a === 'mode'){ iStopTimer(); iSpeakMode = b.getAttribute('data-m'); iRenderSpeak(); }
+  else if(a === 'nextp1'){ iP1 = (iP1 + 1 + Math.floor(Math.random() * (IELTS_P1.length - 1))) % IELTS_P1.length; iRenderSpeak(); }
+  else if(a === 'nextp2'){ iStopTimer(); iP2 = (iP2 + 1 + Math.floor(Math.random() * (IELTS_P2.length - 1))) % IELTS_P2.length; iRenderSpeak(); }
+  else if(a === 'p2go'){ p2Start(); b.textContent = '처음부터'; }
+  else if(a === 'p2stop' || a === 'wstop'){ iStopTimer(); }
+  else if(a === 'rec'){ recToggle(b); }
+  else if(a === 'task'){ iStopTimer(); iWriteTask = +b.getAttribute('data-t'); iRenderWrite(); }
+  else if(a === 'wnext'){
+    var list = iWriteTask === 1 ? IELTS_W1 : IELTS_W2, d = wLoad();
+    if(d.text && wordCount(d.text) > 20 && !window.confirm('지금 쓴 글이 지워져요. 다른 문제로 바꿀까요?')) return;
+    iStopTimer();
+    d.idx = (d.idx + 1 + Math.floor(Math.random() * (list.length - 1))) % list.length; d.text = ''; wSave(d); iRenderWrite();
+  }
+  else if(a === 'wgo'){ wTimerStart(+b.getAttribute('data-s')); }
+  else if(a === 'wcopy'){ wCopy(); }
+  else if(a === 'wclear'){
+    if(!window.confirm('쓴 글을 지울까요?')) return;
+    var d2 = wLoad(); d2.text = ''; wSave(d2); iRenderWrite();
+  }
+});
 
 function go(v, btn){
   document.querySelectorAll('.view').forEach(function(x){ x.classList.remove('on'); });
@@ -2687,6 +3302,7 @@ function go(v, btn){
   if(v === 'listen') renderListen();
   if(v === 'all') renderList();
   if(v === 'me') renderMe();
+  if(v === 'ielts') renderIelts();
 }
 
 document.getElementById('q').addEventListener('input', function(e){
